@@ -6,11 +6,11 @@ import json
 root=Path(__file__).resolve().parents[1]
 s=BeautifulSoup((root/'index.html').read_text(encoding='utf-8'),'html.parser')
 s.html['lang']='zh-CN'
-s.title.string='杨奕铭 | 自动驾驶与视觉智能'
+s.title.string='杨奕铭'
 s.select_one('link[rel=canonical]')['href']='https://yimingyang23.github.io/zh.html'
 for el in s.select('meta[property="og:url"]'):el['content']='https://yimingyang23.github.io/zh.html'
 s.select_one('meta[name=description]')['content']='Yiming Yang，香港中文大学（深圳）博士候选人，研究车道拓扑推理、世界模型与视觉语言模型。查看论文、研究演示、学术经历与中英文简历。'
-s.select_one('meta[property="og:title"]')['content']='Yiming Yang · 自动驾驶与视觉智能'
+s.select_one('meta[property="og:title"]')['content']=s.title.string
 s.select_one('meta[property="og:description"]')['content']='研究论文、动态演示与学术经历。香港中文大学（深圳）· 正在南洋理工大学 AutoMan Lab 访问。'
 translations={
 'Agentic Driving':'智能体驾驶','Video language':'视频语言','Video chapters':'视频章节','Watch demo':'观看演示',
@@ -22,7 +22,7 @@ translations={
 'Selected':'精选',
 'Under review':'在投','* Equal contribution':'* 共同第一作者',
 'Skip to content':'跳转到正文','About':'关于我','Demos':'研究演示','Publications':'研究论文','Experience':'教育经历','Service':'学术服务',
-'Singapore':'新加坡','AUTONOMOUS DRIVING · VISUAL INTELLIGENCE':'自动驾驶 · 视觉智能','Ph.D. Candidate at':'博士候选人 ·','CUHK-Shenzhen':'香港中文大学（深圳）',
+'Singapore':'新加坡','Ph.D. Candidate at':'博士候选人 ·','CUHK-Shenzhen':'香港中文大学（深圳）',
 'Next: NTU AutoMan Lab':'下一站：南洋理工大学 AutoMan Lab','Incoming visiting Ph.D. student · Oct 2026–Oct 2027 · Host:':'访问博士生（即将开始）· 2026.10–2027.10 · 合作导师：','Prof. Chen Lv (吕辰)':'吕辰教授','CSC Scholar · 2026':'CSC 奖学金 · 2026',
 'Latest updates':'近期动态','RESEARCH & COMMUNITY':'研究进展 · 学术交流','2026 / 2027':'2026 / 2027','AUG 2026':'2026 年 8 月','MAY 2026':'2026 年 5 月',
 'Serving as a reviewer for':'担任以下会议审稿人：','ICLR 2027, NeurIPS 2026, and AAAI 2027.':'ICLR 2027、NeurIPS 2026、AAAI 2027。','Publication':'论文发表','Award':'奖学金',
