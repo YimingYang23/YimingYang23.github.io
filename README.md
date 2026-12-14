@@ -21,7 +21,7 @@ No package installation or build service is required to serve the site. DM Sans,
 
 `index.html` is English; `zh.html` is Chinese. Both use a fixed light palette. Theme switching, saved theme preferences, and dark styles are removed. Repeated decorative labels and obvious playback instructions are omitted.
 
-The demo gallery includes six surround-view scenes and two lane-view scenes (05 and 06), with keyboard-accessible tabs, scene thumbnails, native playback/full-screen controls and direct video links. Videos only load when played or selected; switching tabs pauses the previous player. The public gallery uses descriptive scene labels and generic filenames; method names, manuscript titles, submission status, and original source filenames are omitted. Original media mappings remain in private backups. Asset sources and font licenses are recorded in `assets/SOURCES.md`.
+The original two demo tabs include six surround-view scenes and two lane-view scenes (05 and 06), with keyboard-accessible tabs, scene thumbnails, native playback/full-screen controls and direct video links. Videos only load when played or selected; switching tabs pauses the previous player. The public gallery uses descriptive scene labels and generic filenames; method names, manuscript titles, submission status, and original source filenames are omitted. Original media mappings remain in private backups. Asset sources and font licenses are recorded in `assets/SOURCES.md`.
 
 The pre-redesign site is backed up in `_private/backups/website-before-light-rebuild-20260907.zip`.
 
@@ -37,9 +37,9 @@ The original site used styling adapted from Zeqing Yuan's academic homepage. The
 
 ## September 7 publication audit
 
-The bilingual pages contain 24 research works, including two manuscripts under review (TopoMind and TopoVLM) shown without full-text links. TopoMind marks Yihuan Yao and Yiming Yang as equal contributors. The previous Scholar audit covered 20 distinct publications and preprints. Google Scholar lists 22 records: the two Chinese journal papers are omitted by author request, and the earlier RelTopo record is represented by its published CoPo version. AgentsEval and FutureX were added after comparison; Reasoning to Regulate (arXiv:2607.24199) was supplied separately by the author.
+The bilingual pages contain 25 research works, including two manuscripts under review (TopoMind and TopoVLM) shown without full-text links. TopoMind marks Yihuan Yao and Yiming Yang as equal contributors. The previous Scholar audit covered 20 distinct publications and preprints. Google Scholar lists 22 records: the two Chinese journal papers are omitted by author request, and the earlier RelTopo record is represented by its published CoPo version. AgentsEval and FutureX were added after comparison; Reasoning to Regulate (arXiv:2607.24199) was supplied separately by the author.
 
-The two demo categories highlight temporal modeling and VLM understanding. Embedded method-name headers are replaced with generic labels in all eight web videos and their thumbnails; the original author media remain in private backups.
+The two original demo categories highlight temporal modeling and VLM understanding. Embedded method-name headers are replaced with generic labels in all eight web videos and their thumbnails; the original author media remain in private backups.
 
 ## Education and theses
 
@@ -67,4 +67,6 @@ The footer shows only total visitors, shared by both language pages, using Flag 
 
 The hourly workflow publishes only `totals.visitors` and update metadata. No country breakdowns, monthly aggregates, or map assets are rendered or generated. The upstream provider supplies country totals that the script sums in memory, without double-counting subregions. Decreasing or invalid totals are rejected; bounded retries and atomic writes preserve the previous valid count. `python scripts/test_visitor_stats.py` checks these behaviors. Previous map data is backed up privately.
 
-Added the SYNTAX scoring medical AI preprint (arXiv:2609.23553), with its framework and code link, to both homepage languages and CVs on November 16, 2026. There are now 24 website research entries; the first/co-first-author selection remains 11.
+Added the SYNTAX scoring medical AI preprint (arXiv:2609.23553), with its framework and code link, to both homepage languages and CVs on November 16, 2026. At that point there were 24 website research entries; the first/co-first-author selection remains 11.
+
+The Agentic Driving tab defaults to the page language and offers both narrated films with independent chapter timings. The paper card uses a local demo anchor only. Use the corresponding field for co-corresponding authors.

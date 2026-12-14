@@ -40,6 +40,19 @@
     "topic": "Autonomous driving"
   },
   {
+    "title": "TopoDrive-Harness: A Driving VLA Harness with Scene Topology Chain-of-Thought",
+    "authors": "Yiming Yang, Hongbin Lin, Qihang Huang, Zhan Chen, Yihuan Yao, Chao Zhan, Yueru Luo, Suzhong Fu, Chao Zheng, Chen Lv, Shuguang Cui, Zhen Li",
+    "corresponding": [
+      "Chen Lv",
+      "Zhen Li"
+    ],
+    "year": 2026,
+    "image": "assets/agentic-driving-framework.webp",
+    "topic": "Autonomous driving",
+    "links": [],
+    "demo": "agentic"
+  },
+  {
     "title": "RoXDrive: Closed-Loop Reinforcement Learning for End-to-End Autonomous Driving via Action-Faithful Rollouts",
     "authors": "Hongbin Lin, Chaoda Zheng, Yiming Yang, Xiangyu Li, Shijia Chen, Jinhao Deng, Kangjie Chen, Dongbin Zhang, Jie Feng, Yu Zhang, Xianming Liu, Shuguang Cui, Boyang Wang, Zhen Li",
     "venue": "Preprint · 2026",

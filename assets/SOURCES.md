@@ -19,3 +19,5 @@
 
 - SYNTAX scoring: Figure 2 framework, title and authors from arXiv:2609.23553v1 (September 20, 2026). Paper/code links follow the arXiv record. Listed as a medical AI preprint.
 
+
+- TopoDrive-Harness uses the author-supplied method diagram (Figure 2), English story cut and Chinese V5 film with their respective chapter stills. Both videos are full-length 1080p copies for web playback.

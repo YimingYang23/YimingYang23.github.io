@@ -18,6 +18,11 @@ for paper in publications:
         marked_name = '<strong>Yiming Yang</strong>' if name == 'Yiming Yang' else escape(name)
         authors = authors.replace(marked_name, marked_name + '<sup>*</sup>')
     author_note = '<p class="authors author-note">* Equal contribution</p>' if paper.get('equal_contribution') else ''
+    if paper.get('corresponding'):
+        for name in paper['corresponding']:
+            authors = authors.replace(escape(name), escape(name) + '<sup>†</sup>')
+        author_note += '<p class="authors author-note">† Co-corresponding authors</p>'
+    venue = f'<span class="venue">{escape(paper["venue"])}</span>' if paper.get('venue') else ''
     title = escape(paper['title'])
     illustration = f'<img src="{escape(paper["image"])}" alt="" loading="lazy" width="480" height="280">'
     if paper['links']:
@@ -30,6 +35,9 @@ for paper in publications:
         f'<a href="{escape(link["url"])}"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#{"github" if link["label"] == "Code" else "book"}"></use></svg>{escape(link["label"])} <span aria-hidden="true">↗</span></a>'
         for link in paper['links']
     )
+    if paper.get('demo'):
+        links += (f'<a href="#demos" data-demo="{escape(paper["demo"])}">'
+                  '<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#camera"></use></svg>Watch demo</a>')
     citation = ''
     if paper['title'].startswith('Geometry-Guided Representations'):
         citation = (f'<details class="citation"><summary>BibTeX</summary><pre id="copo-bib">{escape(bib)}</pre>'
@@ -37,7 +45,7 @@ for paper in publications:
                     '<a href="files/CoPo-KDD2026.bib" download>Download .bib</a></details>')
     cards.append(f'''<article class="paper" data-topic="{escape(paper['topic'])}" data-year="{paper['year']}" data-selected="{str(selected).lower()}">
       {illustration}
-      <div class="paper-body"><div class="paper-meta"><span class="venue">{escape(paper['venue'])}</span><span>{escape(paper['topic'])}</span></div>
+      <div class="paper-body"><div class="paper-meta">{venue}<span>{escape(paper['topic'])}</span></div>
       <h3>{title}</h3><p class="authors">{authors}</p>{author_note}{('<div class="paper-links">' + links + '</div>') if links else ''}{citation}</div></article>''')
 path = root / 'index.html'
 page = BeautifulSoup(path.read_text(encoding='utf-8'), 'html.parser')

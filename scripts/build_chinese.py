@@ -13,6 +13,9 @@ s.select_one('meta[name=description]')['content']='Yiming Yang，香港中文大
 s.select_one('meta[property="og:title"]')['content']='Yiming Yang · 自动驾驶与视觉智能'
 s.select_one('meta[property="og:description"]')['content']='研究论文、动态演示与学术经历。香港中文大学（深圳）· 正在南洋理工大学 AutoMan Lab 访问。'
 translations={
+'Agentic Driving':'智能体驾驶','Video language':'视频语言','Video chapters':'视频章节','Watch demo':'观看演示',
+'† Co-corresponding authors':'† 共同通讯作者',
+'How does a driving agent choose between several possible paths when the car ahead brakes?':'前车刹车时，驾驶智能体如何从多条候选轨迹中选出一条？',
 'Total visitors':'累计访客',
 'Weights':'模型权重','NOV 2026':'2026 年 11 月',
 'Advisor: Prof. Huaibo Song':'导师：宋怀波教授',
@@ -30,7 +33,7 @@ translations={
 'Visiting Ph.D. Student · AutoMan Lab · Singapore':'访问博士生 · AutoMan Lab · 新加坡','Host: Prof. Chen Lv · China Scholarship Council (CSC)':'合作导师：吕辰教授 · 国家留学基金管理委员会（CSC）资助','Ph.D. in Computer and Information Engineering':'计算机与信息工程博士研究生','Advisors: Prof. Zhen Li & Prof. Shuguang Cui · Full scholarship':'导师：李镇教授、崔曙光教授 · 全额奖学金','M.S. in Electronics and Communication Engineering':'电子与通信工程硕士','Advisor: Prof. Haifeng Hu · Ranked 1st in comprehensive evaluation':'导师：胡海峰教授 · 综合测评第 1 名','B.E. in Electronics and Information Engineering':'电子信息工程学士','GPA: 3.85 / 4.00 · Top 2.94%':'GPA：3.85 / 4.00 · 前 2.94%',
 'Honors & awards':'荣誉与奖励','CSC Scholarship':'国家公派留学奖学金（CSC）','Overseas research visit · Awarded May 2026':'支持海外学术访问 · 2026 年 5 月获批','National Scholarship':'国家奖学金','Outstanding Master\'s Graduate':'优秀硕士毕业生','Excellent Master\'s Thesis · Sun Yat-sen University':'优秀硕士学位论文 · 中山大学','Excellent Bachelor\'s Thesis':'优秀本科毕业论文','SPECIAL GRADE':'特等','Guo Xie Bi Rong Scholarship':'郭谢碧蓉奖学金','Academic service':'学术服务','Conference reviewer':'会议审稿人','Workshop organizer':'研讨会组织者','Journal reviewer':'期刊审稿人','Teaching experience':'教学经历','Teaching Assistant · CUHK-Shenzhen':'助教 · 香港中文大学（深圳）',
 'CIE6020: Information Theory · Fall 2025':'CIE6020：信息论 · 2025 年秋季','CIE6032: Selected Topics in Deep Learning Foundations and Their Applications · Summer 2026':'CIE6032：深度学习基础与应用专题 · 2026 年夏季','Robust and Generalized Lane Topology Understanding and HD Map Generation through CoT Design.':'通过思维链设计实现稳健、可泛化的车道拓扑理解与高精地图生成。',
-'CONTACT':'联系我','Let\'s talk research.':'欢迎交流与合作。','I welcome conversations and collaborations in autonomous driving,':'欢迎围绕自动驾驶、车道拓扑推理与跨模态学习','lane topology reasoning, and cross-modal learning.':'开展学术交流和研究合作。','© 2026 Yiming Yang · Updated November 2026':'© 2026 Yiming Yang · 更新于 2026 年 11 月','Curriculum vitae':'个人简历','Back to top ↑':'返回顶部 ↑',
+'CONTACT':'联系我','Let\'s talk research.':'欢迎交流与合作。','I welcome conversations and collaborations in autonomous driving,':'欢迎围绕自动驾驶、车道拓扑推理与跨模态学习','lane topology reasoning, and cross-modal learning.':'开展学术交流和研究合作。','© 2026 Yiming Yang · Updated December 2026':'© 2026 Yiming Yang · 更新于 2026 年 12 月','Curriculum vitae':'个人简历','Back to top ↑':'返回顶部 ↑',
 'Download CV':'下载简历','English CV':'英文简历','Chinese CV':'中文简历','Google Scholar':'谷歌学术','Email':'邮箱','Prof. Zhen Li':'李镇教授','Prof. Shuguang Cui':'崔曙光教授','Prof. Haifeng Hu':'胡海峰教授','Prof. Weipeng Hu':'胡伟鹏教授','All demo files':'全部演示文件',
 }
 translations.update({
@@ -92,6 +95,13 @@ for link in s.select('.profile-links a[data-cv-language]'):
 s.select_one('#visitors')['title']='按 24 小时口径去重计数，并非永久去重人数。'
 s.select_one('#result-count').string=f"{len(s.select('.paper'))} 篇论文"
 s.select_one('#selected-papers')['title']='筛选第一作者及共同第一作者论文'
+film=s.select_one('#video-agentic')
+film['lang']='zh-CN'
+film['src']='assets/demos/agentic-zh.mp4'
+film['poster']='assets/demos/agentic-zh.webp'
+s.select_one('#panel-agentic .open-video')['href']=film['src']
+for option in s.select('[data-film]'):
+ option['aria-pressed']=str(option['data-film']=='zh').lower()
 for button in s.select('[data-scene]'):
  button['aria-label']=('时序建模 ' if button.find_parent(class_='demo-panel')['data-project']=='surround-view' else 'VLM 理解 ')+button.span.get_text(strip=True)
 for venue in s.select('.venue'):

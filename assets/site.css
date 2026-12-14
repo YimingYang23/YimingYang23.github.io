@@ -27,3 +27,30 @@ h1,h2{font-family:'Newsreader','Noto Serif SC','Songti SC',Georgia,serif;font-we
 .publication-topline{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%}#selected-papers{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border:1px solid var(--line);border-radius:5px;background:var(--surface);color:var(--muted);font-size:14px;white-space:nowrap}#selected-papers .icon{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round}#selected-papers:hover{color:var(--accent);border-color:var(--accent)}#selected-papers[aria-pressed=true]{color:var(--accent);background:var(--soft);border-color:var(--accent)}#selected-papers[aria-pressed=true] .icon{fill:currentColor}#selected-papers:focus-visible{outline:2px solid var(--accent);outline-offset:3px}@media(max-width:760px){.publication-topline{gap:12px}.publication-topline .search-label{min-width:0}#selected-papers{padding:8px 10px}}
 
 .visitor-count{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:var(--muted)}.visitor-count strong{font-weight:600;font-variant-numeric:tabular-nums;color:var(--accent)}.visitor-tracker{position:absolute;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none}
+
+#panel-agentic .video-stage{aspect-ratio:16/9}
+#panel-agentic h3{margin-top:0;font-size:clamp(25px,2.5vw,32px)}
+.film-switch{display:flex;gap:5px}
+.film-switch button,.film-chapters button{background:transparent;color:var(--muted);border:0;font:inherit}
+.film-switch button{font-size:14px;padding:6px 10px;border:1px solid transparent;border-radius:5px}
+.film-switch span,.film-chapters span{font-size:13px;font-variant-numeric:tabular-nums}
+.film-switch span{margin-left:4px}
+.film-switch button[aria-pressed=true]{background:var(--surface);border-color:var(--line);color:var(--accent);font-weight:600}
+.film-chapters button{display:flex;width:100%;text-align:left;align-items:baseline;gap:14px;padding:9px 0;border-top:1px solid var(--line);font-size:14px;line-height:1.4}
+.film-chapters button[aria-current=true],.film-chapters button:hover,.film-switch button:hover{color:var(--accent)}
+.film-chapters button[aria-current=true]{font-weight:600}
+.film-chapters span{color:var(--accent);min-width:3em}
+@media(max-width:940px){
+ .demo-tabs button{padding-right:6px;margin-right:20px}
+ .demo-tabs button span{font-size:15px}
+}
+@media(max-width:760px){
+ .demo-tabs{gap:8px}
+ .demo-tabs button{margin:0;padding:8px 0 12px;flex-direction:column;text-align:center;line-height:1.25}
+ .demo-tabs button span{font-size:14px}
+ .demo-tabs button>.icon{width:20px;height:20px}
+ #panel-agentic{gap:16px}
+ #panel-agentic .scene-toolbar{flex-wrap:wrap;gap:6px;margin:8px 0 0}
+ .film-switch button{font-size:13px;padding:7px 5px}
+ .film-switch span{font-size:12px;margin-left:1px}
+}

@@ -71,6 +71,74 @@
       if (next) { event.preventDefault(); selectTab(next); next.focus(); }
     });
   });
+  document.querySelectorAll('[data-demo]').forEach(link => link.addEventListener('click', () => {
+    selectTab(document.getElementById('tab-' + link.dataset.demo));
+  }));
+  const film = document.querySelector('#video-agentic');
+  const editions = document.querySelectorAll('[data-film]');
+  const chapters = document.querySelector('.film-chapters');
+  let pendingSeek = null;
+  film.addEventListener('loadedmetadata', () => {
+    if (pendingSeek !== null) {
+      film.currentTime = pendingSeek;
+      pendingSeek = null;
+    }
+  });
+  const highlights = {
+    en: [
+      [0, 'Braking distance'], [56.5833, 'Camera and LiDAR'],
+      [108.2083, 'Mapping lane connections'], [248.6667, 'Generating alternatives'],
+      [276.625, 'Checking the driving plan'], [351, 'Choosing a trajectory'],
+      [420.5833, 'When slowing down helps']
+    ],
+    zh: [
+      [0, '驾驶场景与任务'], [129.62, '用拓扑推理描述场景'],
+      [421.96, 'DriveHarness 的工作流程'], [509.79, '生成候选轨迹'],
+      [660.62, '碰撞与安全距离检查'], [964.25, '学习如何给轨迹打分'],
+      [1212.96, '真实驾驶场景演示']
+    ]
+  };
+  function renderChapters(lang) {
+    chapters.lang = lang;
+    chapters.replaceChildren(...highlights[lang].map(([start, label]) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      const time = document.createElement('span');
+      time.textContent = [Math.floor(start / 60), Math.floor(start % 60)]
+        .map(part => String(part).padStart(2, '0')).join(':');
+      button.append(time, label);
+      button.addEventListener('click', () => {
+        if (film.readyState === 0) pendingSeek = start;
+        else film.currentTime = start;
+        film.play().catch(() => {});
+      });
+      return button;
+    }));
+    updateChapter();
+  }
+  function updateChapter() {
+    const active = highlights[chapters.lang].filter(([start]) => start <= film.currentTime).length - 1;
+    Array.from(chapters.children).forEach((button, i) => {
+      if (i === active) button.setAttribute('aria-current', 'true');
+      else button.removeAttribute('aria-current');
+    });
+  }
+  renderChapters(zh ? 'zh' : 'en');
+  film.addEventListener('timeupdate', updateChapter);
+  editions.forEach(option => option.addEventListener('click', () => {
+    if (option.getAttribute('aria-pressed') === 'true') return;
+    film.pause();
+    pendingSeek = null;
+    const lang = option.dataset.film;
+    const base = 'assets/demos/agentic-' + lang;
+    film.lang = option.lang;
+    film.poster = base + '.webp';
+    film.src = base + '.mp4';
+    film.load();
+    document.querySelector('#panel-agentic .open-video').href = film.src;
+    editions.forEach(button => button.setAttribute('aria-pressed', String(button === option)));
+    renderChapters(lang);
+  }));
   panels.forEach(panel => {
     const video = panel.querySelector('video');
     const buttons = [...panel.querySelectorAll('[data-scene]')];
