@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TopoDrive-Harness: A Driving VLA Harness with Scene Topology Chain-of-Thought</title>
+<meta name="description" content="A frozen 2B driving VLA writes a scene topology chain-of-thought; DriveHarness checks its own samples against that scene and lifts NAVSIM navtest from 88.8 to 93.8 PDMS and 86.9 to 92.4 EPDMS.">
+<meta property="og:title" content="TopoDrive-Harness">
+<meta property="og:description" content="A driving VLA harness with scene topology chain-of-thought. NAVSIM navtest: 93.8 PDMS, 92.4 EPDMS with a frozen 2B VLA.">
+<meta property="og:image" content="https://yimingyang23.github.io/TopoDrive-Harness/static/img/teaser.webp">
+<link rel="icon" href="static/img/topodrive_icon.svg">
+<link rel="stylesheet" href="static/style.css?v=20261214e">
+</head>
+<body>
+
+<nav class="topnav" aria-label="Sections">
+  <a class="brand" href="#top"><img src="static/img/topodrive_icon.svg" alt="" width="22" height="22">TopoDrive-Harness</a>
+  <div class="navlinks">
+    <a href="#idea">Idea</a>
+    <a href="#method">Method</a>
+    <a href="#skills">Skills</a>
+    <a href="#results">Results</a>
+    <a href="#examples">Examples</a>
+    <a href="#video">Video</a>
+    <a href="#bibtex">BibTeX</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <img class="hero-logo" src="static/img/topodrive_logo_light.svg" alt="TopoDrive">
+    <h1>TopoDrive-Harness: A Driving VLA Harness<br>with Scene Topology Chain-of-Thought</h1>
+    <p class="authors">
+      <span>Yiming Yang<sup>1</sup></span><span>Hongbin Lin<sup>1</sup></span><span>Qihang Huang<sup>2</sup></span>
+      <span>Zhan Chen<sup>2</sup></span><span>Yihuan Yao<sup>1</sup></span><span>Chao Zhan<sup>1</sup></span>
+      <span>Yueru Luo<sup>1</sup></span><span>Suzhong Fu<sup>1</sup></span><span>Chao Zheng<sup>3</sup></span>
+      <span>Chen Lv<sup>2</sup></span><span>Shuguang Cui<sup>1</sup></span><span>Zhen Li<sup>1</sup></span>
+    </p>
+    <p class="affils">
+      <span><sup>1</sup>The Chinese University of Hong Kong, Shenzhen</span>
+      <span><sup>2</sup>Nanyang Technological University</span>
+      <span><sup>3</sup>Tencent T Lab</span>
+    </p>
+    <img class="affil-logos" src="static/img/affiliations.png" alt="The Chinese University of Hong Kong, Shenzhen · Nanyang Technological University · Tencent">
+    <div class="buttons">
+      <a class="btn disabled" aria-disabled="true" title="Coming soon"><img src="static/icons/paper.webp" alt="" class="btn-ic" onerror="this.remove()">Paper <small>soon</small></a>
+      <a class="btn disabled" aria-disabled="true" title="Coming soon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.7 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.7.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>Code <small>soon</small></a>
+      <a class="btn" href="#video"><img src="static/icons/video.webp" alt="" class="btn-ic" onerror="this.remove()">Video</a>
+      <a class="btn" href="#bibtex"><svg viewBox="0 0 24 24" aria-hidden="true" class="stroke"><path d="M4 4h16v16H4zM8 9h8M8 13h8M8 17h5"/></svg>BibTeX</a>
+    </div>
+  </div>
+  <div class="hero-art wrap">
+    <img src="static/img/hero.webp" alt="A car before a junction with a fan of candidate trajectories over a lane graph: one chosen trajectory in green, one rejected in red." onerror="this.parentNode.remove()">
+  </div>
+</header>
+
+<main>
+
+<section class="wrap" id="idea">
+  <p class="oneliner">A frozen driving VLA already <b>proposes</b> far better plans than it <b>commits</b> to.<br>DriveHarness checks them against the scene the VLA wrote, and picks one.</p>
+
+  <div class="stats" role="list">
+    <div class="stat" role="listitem"><img src="static/icons/chart.webp" alt=""><div class="stat-num"><span class="from">88.8</span><span class="arrow">→</span>93.8</div><div class="stat-lab">PDMS, NAVSIM navtest</div></div>
+    <div class="stat" role="listitem"><img src="static/icons/leaderboard.webp" alt="" onerror="this.src='static/icons/trophy.webp'"><div class="stat-num"><span class="from">86.9</span><span class="arrow">→</span>92.4</div><div class="stat-lab">EPDMS, best driving VLA</div></div>
+    <div class="stat" role="listitem"><img src="static/icons/frozen.webp" alt="" onerror="this.src='static/icons/snowflake.webp'"><div class="stat-num">0</div><div class="stat-lab">VLA weights changed</div></div>
+    <div class="stat" role="listitem"><img src="static/icons/fast.webp" alt="" onerror="this.src='static/icons/bolt.webp'"><div class="stat-num">~7×</div><div class="stat-lab">faster than AutoVLA (both with CoT)</div></div>
+  </div>
+
+  <figure class="figure wide">
+    <img src="static/img/teaser.webp" alt="DriveHarness picks a better plan for a frozen driving VLA: at a navtest junction the greedy plan swerves into another car and off the drivable area, the selected re-sample goes straight; +5.0 PDMS and +5.5 EPDMS on navtest." loading="eager">
+    <figcaption>The greedy plan (red) swerves into a car; DriveHarness picks a re-sample that goes straight (green).</figcaption>
+  </figure>
+</section>
+
+<section class="band" id="gap">
+  <div class="wrap split">
+    <div class="split-text">
+      <p class="kicker">Why a harness</p>
+      <h2>The good plan is already in the pool</h2>
+      <div class="bignums">
+        <div><span class="bn c-greedy">88.8</span><span class="bl">greedy plan</span></div>
+        <div><span class="bn c-pool">97.4</span><span class="bl">best of 64 re-samples<br><small>(oracle)</small></span></div>
+        <div><span class="bn c-ours">93.8</span><span class="bl">DriveHarness<br><small>(no ground truth)</small></span></div>
+      </div>
+    </div>
+    <figure class="figure split-fig">
+      <img src="static/img/gap.webp" alt="Best-of-N PDMS on navtest with the VLA frozen: 64 re-samples reach 97.4, the full candidate pool 98.9, greedy decoding 88.8, DriveHarness 93.8." loading="lazy">
+    </figure>
+  </div>
+</section>
+
+<section class="wrap" id="method">
+  <p class="kicker">Method</p>
+  <h2>Agent = Model × Harness × Context</h2>
+  <figure class="figure art" id="agent-art">
+    <span class="art-tag" style="left:14.8%">Model</span><span class="art-tag" style="left:54.2%">Harness</span><span class="art-tag" style="left:86.4%">Context</span>
+    <img src="static/img/agent.webp" alt="Model, harness and context: a frozen chip writes tokens that become a lane graph; a harness ring with tools around a car and its candidate plans; a notebook remembering the last plan." loading="lazy" onerror="document.getElementById('agent-art').remove()">
+  </figure>
+  <div class="cards3">
+    <article class="card"><img src="static/icons/model.webp" alt="" onerror="this.src='static/icons/brain.webp'"><div class="card-tag tag-model">Model</div><h3>TopoDrive</h3><p>2B VLA that writes the scene, then the plan.</p></article>
+    <article class="card"><img src="static/icons/harness.webp" alt="" onerror="this.src='static/icons/code_check.webp'"><div class="card-tag tag-harness">Harness</div><h3>DriveHarness</h3><p>Drafts, checks and picks, around the frozen model.</p></article>
+    <article class="card"><img src="static/icons/context.webp" alt="" onerror="this.src='static/icons/notebook.webp'"><div class="card-tag tag-context">Context</div><h3>Scene + memory</h3><p>The parsed CoT and the last executed plan.</p></article>
+  </div>
+
+  <ol class="flow" aria-label="DriveHarness steps">
+    <li><img src="static/icons/draft.webp" alt=""><b>Draft</b><span>~92 candidates</span></li>
+    <li><img src="static/icons/evidence.webp" alt=""><b>Evidence</b><span>code skills on CoT + LiDAR</span></li>
+    <li><img src="static/icons/shield.webp" alt=""><b>Verify</b><span>every metric term</span></li>
+    <li><img src="static/icons/target.webp" alt=""><b>Select</b><span>switch only if clearly better</span></li>
+    <li><img src="static/icons/two_frame.webp" alt=""><b>Memory</b><span>stay consistent</span></li>
+  </ol>
+
+  <figure class="figure wide">
+    <img src="static/img/method.webp" alt="TopoDrive-Harness pipeline: Stage 1 SFT teaches the VLA to write a scene topology CoT and a plan; Stage 2 RL rewards each section; Stage 3 DriveHarness drafts candidates, gathers evidence, scores every metric term and switches to a better plan kept as memory." loading="lazy">
+    <figcaption>SFT → section-wise RL → DriveHarness around the frozen model.</figcaption>
+  </figure>
+
+  <details class="deepdive">
+    <summary>One navtest frame through the four steps</summary>
+    <figure class="figure">
+      <img src="static/img/steps.webp" alt="One navtest frame through Draft, Evidence, Verify and Select: the greedy plan turns left into a crossing car and scores 0; the selected re-sample goes straight and scores 1." loading="lazy">
+    </figure>
+  </details>
+</section>
+
+<section class="band" id="cot">
+  <div class="wrap">
+    <p class="kicker">Scene topology chain-of-thought</p>
+    <h2>The scene, written as tokens on the plan's grid</h2>
+    <div class="tokgrid" role="list">
+      <div class="tokcard" role="listitem"><img src="static/icons/traffic_light.webp" alt=""><span class="tok t-te">&lt;TE&gt;</span><small>lights &amp; signs</small></div>
+      <div class="tokcard" role="listitem"><img src="static/icons/road.webp" alt=""><span class="tok t-lane">&lt;LANE&gt;</span><small>lanes</small></div>
+      <div class="tokcard" role="listitem"><img src="static/icons/topology.webp" alt=""><span class="tok t-topo">&lt;TOPO&gt;</span><small>lane graph</small></div>
+      <div class="tokcard" role="listitem"><img src="static/icons/agents.webp" alt=""><span class="tok t-obj">&lt;OBJ&gt;</span><small>agents</small></div>
+      <div class="tokcard" role="listitem"><img src="static/icons/ego_lane.webp" alt=""><span class="tok t-ego">&lt;EGO&gt;</span><small>my lane</small></div>
+      <div class="tokcard" role="listitem"><img src="static/icons/trajectory.webp" alt=""><span class="tok t-traj">&lt;TRAJ&gt;</span><small>8 poses, 4 s</small></div>
+    </div>
+    <figure class="figure wide">
+      <img src="static/img/cot_tokens.webp" alt="A real scene topology CoT: traffic-element boxes on the front camera, and lanes, successors, agents, ego lanes and the plan on the LiDAR BEV, next to their token sequences." loading="lazy">
+      <figcaption>A real CoT decoded by TopoDrive: every coordinate lands on the same 0.1&nbsp;m BEV grid as the plan.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="wrap" id="skills">
+  <p class="kicker">Skills</p>
+  <h2>Every factor is a skill: code that reads the scene</h2>
+  <p class="hint">Click a skill to see what it does, with a real navtest example.</p>
+  <div class="skillgroups">
+    <div class="sg">
+      <h3><span class="dot d-draft"></span>Draft</h3>
+      <ul class="skills">
+        <li><button type="button" class="skill" data-skill="resample"><img src="static/icons/resample.webp" alt="">re-sample</button></li>
+        <li><button type="button" class="skill" data-skill="retime"><img src="static/icons/retime.webp" alt="">re-time</button></li>
+        <li><button type="button" class="skill" data-skill="progress"><img src="static/icons/progress.webp" alt="">go further</button></li>
+        <li><button type="button" class="skill" data-skill="lane_follow"><img src="static/icons/lane_follow.webp" alt="">follow lane</button></li>
+      </ul>
+    </div>
+    <div class="sg">
+      <h3><span class="dot d-check"></span>Check</h3>
+      <ul class="skills">
+        <li><button type="button" class="skill" data-skill="drivable"><img src="static/icons/drivable.webp" alt="">drivable area</button></li>
+        <li><button type="button" class="skill" data-skill="collision"><img src="static/icons/warn.webp" alt="">collision</button></li>
+        <li><button type="button" class="skill" data-skill="agent_motion"><img src="static/icons/agent_motion.webp" alt="">agent speed</button></li>
+        <li><button type="button" class="skill" data-skill="ttc"><img src="static/icons/ttc.webp" alt="">time to collision</button></li>
+        <li><button type="button" class="skill" data-skill="braking"><img src="static/icons/braking.webp" alt="">lead car brakes</button></li>
+        <li><button type="button" class="skill" data-skill="wrong_way"><img src="static/icons/wrong_way.webp" alt="">wrong way</button></li>
+        <li><button type="button" class="skill" data-skill="traffic_light"><img src="static/icons/traffic_light.webp" alt="">red light</button></li>
+        <li><button type="button" class="skill" data-skill="lane_keeping"><img src="static/icons/route_map.webp" alt="">lane keeping</button></li>
+        <li><button type="button" class="skill" data-skill="far_enough"><img src="static/icons/progress.webp" alt="">far enough</button></li>
+        <li><button type="button" class="skill" data-skill="executable"><img src="static/icons/execution.webp" alt="">executable</button></li>
+      </ul>
+    </div>
+    <div class="sg">
+      <h3><span class="dot d-ctx"></span>Context</h3>
+      <ul class="skills">
+        <li><button type="button" class="skill" data-skill="consistency"><img src="static/icons/two_frame.webp" alt="">consistency</button></li>
+        <li><button type="button" class="skill" data-skill="comfort"><img src="static/icons/history_comfort.webp" alt="">comfort</button></li>
+        <li><button type="button" class="skill" data-skill="memory"><img src="static/icons/memory.webp" alt="">last plan</button></li>
+      </ul>
+    </div>
+  </div>
+  <h3 class="mt nf-title"><img src="static/icons/plugin.webp" alt="">Adding a new factor</h3>
+  <div class="stats nf" role="list">
+    <div class="stat" role="listitem"><img src="static/icons/code_check.webp" alt=""><div class="stat-num">no training</div><div class="stat-lab">write it as code that reads the CoT and LiDAR</div></div>
+    <div class="stat" role="listitem"><img src="static/icons/bolt.webp" alt=""><div class="stat-num">3 × 7 min</div><div class="stat-lab">refit only the scoring network, on one A800</div></div>
+    <div class="stat" role="listitem"><img src="static/icons/frozen.webp" alt=""><div class="stat-num">frozen</div><div class="stat-lab">the 2B VLA is not retrained</div></div>
+  </div>
+</section>
+
+<dialog class="skill-dlg" id="skill-dlg" aria-labelledby="sd-title">
+  <form method="dialog" class="sd-close-f"><button class="sd-close" aria-label="Close">×</button></form>
+  <div class="sd-head"><img id="sd-icon" src="" alt=""><div><p class="sd-group" id="sd-group"></p><h3 id="sd-title"></h3></div></div>
+  <p class="sd-what" id="sd-what"></p>
+  <ul class="sd-how" id="sd-how"></ul>
+  <figure class="sd-fig"><img id="sd-img" src="" alt=""><figcaption id="sd-cap"></figcaption></figure>
+  <div class="sd-nav"><button type="button" id="sd-prev">← previous</button><button type="button" id="sd-next">next →</button></div>
+</dialog>
+
+<section class="band" id="results">
+  <div class="wrap">
+  <p class="kicker">Results</p>
+  <h2>NAVSIM navtest</h2>
+
+  <div class="viz-root" id="lb">
+    <div class="viz-controls" role="group" aria-label="Leaderboard controls">
+      <div class="seg" role="radiogroup" aria-label="Metric">
+        <button type="button" role="radio" aria-checked="true" data-metric="pdms">PDMS (v1.1)</button>
+        <button type="button" role="radio" aria-checked="false" data-metric="epdms">EPDMS (v2)</button>
+      </div>
+      <div class="seg" role="radiogroup" aria-label="View">
+        <button type="button" role="radio" aria-checked="true" data-view="chart">Chart</button>
+        <button type="button" role="radio" aria-checked="false" data-view="table">Table</button>
+      </div>
+    </div>
+    <div class="legend" id="lb-legend" aria-label="Method families"></div>
+    <div class="lb-chart" id="lb-chart" role="img" aria-label="Ranked bar chart of navtest scores"></div>
+    <div class="lb-table" id="lb-table" hidden></div>
+    <div class="viz-tip" id="lb-tip" role="tooltip" hidden></div>
+    <p class="note" id="lb-note"></p>
+  </div>
+
+  <h3 class="mt">What each part is worth</h3>
+  <div class="ablate" role="list">
+    <div class="ab" role="listitem"><img src="static/icons/two_frame.webp" alt=""><span class="ab-n neg">−3.8</span><span class="ab-u">EPDMS</span><span class="ab-l">without plan memory</span></div>
+    <div class="ab" role="listitem"><img src="static/icons/resample.webp" alt=""><span class="ab-n neg">−2.2</span><span class="ab-u">EPDMS</span><span class="ab-l">without re-samples</span></div>
+    <div class="ab" role="listitem"><img src="static/icons/progress.webp" alt=""><span class="ab-n neg">−0.8</span><span class="ab-u">PDMS</span><span class="ab-l">without rule skills</span></div>
+    <div class="ab" role="listitem"><img src="static/icons/scene_parse.webp" alt=""><span class="ab-n neg">−1.7</span><span class="ab-u">PDMS</span><span class="ab-l">without the CoT evidence</span></div>
+  </div>
+
+  </div>
+</section>
+
+<section class="wrap" id="examples">
+  <p class="kicker">Examples</p>
+  <h2>Failing greedy plans, replaced</h2>
+  <figure class="figure wide">
+    <img src="static/img/qual_navtest.webp" alt="Navtest examples: front views with decoded traffic lights; LiDAR BEVs with the predicted drivable area, CoT agents, candidates and the logged human trajectory; scores of the greedy and selected plans." loading="lazy">
+  </figure>
+</section>
+
+<section class="band" id="video">
+  <div class="wrap">
+  <p class="kicker">Video</p>
+  <h2>A narrated walk-through</h2>
+  <div class="video-head">
+    <div class="seg" role="radiogroup" aria-label="Video version" id="film-switch">
+      <button role="radio" aria-checked="true" data-v="short">Highlight · 2:19</button>
+      <button role="radio" aria-checked="false" data-v="full">Full film · 26:44</button>
+    </div>
+    <span class="film-clock" id="film-clock" hidden></span>
+  </div>
+  <div class="video-wrap" id="video-wrap">
+    <div class="video-box">
+      <video id="film" controls preload="metadata" playsinline poster="static/video/poster.jpg">
+        <source src="static/video/topodrive_harness_highlight.mp4" type="video/mp4">
+      </video>
+    </div>
+    <nav class="chapters" id="chapters" aria-label="Chapters" hidden></nav>
+  </div>
+  </div>
+</section>
+
+<section class="wrap narrow" id="abstract">
+  <details class="deepdive abstract">
+    <summary>Abstract</summary>
+    <p>A driving vision-language-action (VLA) model is judged by the one plan it decodes greedily, yet the plan
+      distribution it learns holds far better plans, which greedy decoding cannot reach but selection can. We view a
+      driving agent as the product of a model, a harness and a context, and present TopoDrive-Harness. The model,
+      TopoDrive, is trained with supervised fine-tuning and section-wise reinforcement learning to write a <em>scene
+      topology chain of thought</em> (CoT) before it plans: lights, lanes, how they connect and the agents on them, on the
+      metric grid of the plan itself. The harness, DriveHarness, keeps the model frozen and turns its samples into a
+      decision: it re-samples plans under the fixed CoT, gathers evidence from the CoT and the LiDAR BEV into a scene
+      simulator in code, rolls every candidate through it, and scores each term of the driving metric with a small network
+      that reads this evidence. A new skill plugs in as evidence without touching the VLA. The context, the parsed CoT and
+      the last executed plan, lets the harness check temporal consistency. On NAVSIM navtest, DriveHarness lifts the frozen
+      model from 88.8 to 93.8 PDMS and from 86.9 to 92.4 EPDMS, the best among autoregressive driving VLAs, and the whole
+      agent runs about 7× faster than AutoVLA when both reason with a chain of thought. Extensive experiments on NAVSIM confirm
+      its effectiveness.</p>
+  </details>
+</section>
+
+<section class="wrap narrow" id="bibtex">
+  <h2>BibTeX</h2>
+  <div class="bib">
+    <button type="button" class="copy" id="copy-bib" aria-label="Copy BibTeX">Copy</button>
+<pre id="bib-text">@misc{yang2026topodriveharness,
+  title  = {TopoDrive-Harness: A Driving VLA Harness with Scene Topology Chain-of-Thought},
+  author = {Yang, Yiming and Lin, Hongbin and Huang, Qihang and Chen, Zhan and Yao, Yihuan and
+            Zhan, Chao and Luo, Yueru and Fu, Suzhong and Zheng, Chao and Lv, Chen and Cui, Shuguang and Li, Zhen},
+  year   = {2026},
+  note   = {Project page: https://yimingyang23.github.io/TopoDrive-Harness}
+}</pre>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>TopoDrive-Harness · The Chinese University of Hong Kong, Shenzhen · Nanyang Technological University · Tencent T Lab</p>
+  </div>
+</footer>
+
+<script src="static/leaderboard.js?v=20261214e"></script>
+<script src="static/skills.js?v=20261214e"></script>
+<script src="static/film.js?v=20261214e"></script>
+<script>
+document.getElementById('copy-bib').addEventListener('click', function () {
+  var t = document.getElementById('bib-text').textContent, b = this;
+  navigator.clipboard.writeText(t).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); });
+});
+</script>
+</body>
+</html>

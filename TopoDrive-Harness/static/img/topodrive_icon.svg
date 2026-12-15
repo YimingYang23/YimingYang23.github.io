@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <title>TopoDrive icon</title>
+  <defs>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#22D3EE"/>
+      <stop offset="1" stop-color="#3B82F6"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="240" height="240" rx="48" fill="#0B1730"/>
+  <g transform="translate(-220,-10)">
+    <path d="M291.1 112.2 A 52 52 0 0 1 388.9 112.2" fill="none" stroke="#2B5C9E" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="0.1 8"/>
+    <g fill="none" stroke="url(#rim)" stroke-width="9" stroke-linecap="round">
+      <path d="M354.6 61.5 A 70 70 0 0 1 408.5 115.4"/>
+      <path d="M408.5 144.6 A 70 70 0 0 1 386.8 182"/>
+      <path d="M361.6 196.6 A 70 70 0 0 1 318.4 196.6"/>
+      <path d="M293.2 182 A 70 70 0 0 1 271.5 144.6"/>
+      <path d="M271.5 115.4 A 70 70 0 0 1 325.4 61.5"/>
+    </g>
+    <g fill="none" stroke="#22D3EE" stroke-width="5" stroke-linecap="round">
+      <path d="M278 130 C 296 130, 310 139, 325 139"/>
+      <path d="M402 130 C 384 130, 370 139, 355 139"/>
+      <line x1="340" y1="153" x2="340" y2="166"/>
+      <path d="M340 168 Q 331 179 311 185"/>
+      <path d="M340 168 Q 349 179 369 185"/>
+    </g>
+    <g fill="#0B1730" stroke="#22D3EE" stroke-width="3">
+      <circle cx="270" cy="130" r="7.5"/>
+      <circle cx="410" cy="130" r="7.5"/>
+      <circle cx="305" cy="190.6" r="7.5"/>
+      <circle cx="375" cy="190.6" r="7.5"/>
+    </g>
+    <circle cx="340" cy="168" r="4.5" fill="#22D3EE"/>
+    <circle cx="340" cy="60" r="7" fill="#F59E0B"/>
+    <circle cx="340" cy="139" r="14" fill="#0B1730" stroke="#22D3EE" stroke-width="4"/>
+    <circle cx="340" cy="139" r="5" fill="#F59E0B"/>
+  </g>
+</svg>
