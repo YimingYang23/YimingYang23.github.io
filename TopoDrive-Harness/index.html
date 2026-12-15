@@ -9,7 +9,7 @@
 <meta property="og:description" content="A driving VLA harness with scene topology chain-of-thought. NAVSIM navtest: 93.8 PDMS, 92.4 EPDMS with a frozen 2B VLA.">
 <meta property="og:image" content="https://yimingyang23.github.io/TopoDrive-Harness/static/img/teaser.webp">
 <link rel="icon" href="static/img/topodrive_icon.svg">
-<link rel="stylesheet" href="static/style.css?v=20261214e">
+<link rel="stylesheet" href="static/style.css?v=20261215b">
 </head>
 <body>
 
@@ -127,18 +127,28 @@
   <div class="wrap">
     <p class="kicker">Scene topology chain-of-thought</p>
     <h2>The scene, written as tokens on the plan's grid</h2>
-    <div class="tokgrid" role="list">
-      <div class="tokcard" role="listitem"><img src="static/icons/traffic_light.webp" alt=""><span class="tok t-te">&lt;TE&gt;</span><small>lights &amp; signs</small></div>
-      <div class="tokcard" role="listitem"><img src="static/icons/road.webp" alt=""><span class="tok t-lane">&lt;LANE&gt;</span><small>lanes</small></div>
-      <div class="tokcard" role="listitem"><img src="static/icons/topology.webp" alt=""><span class="tok t-topo">&lt;TOPO&gt;</span><small>lane graph</small></div>
-      <div class="tokcard" role="listitem"><img src="static/icons/agents.webp" alt=""><span class="tok t-obj">&lt;OBJ&gt;</span><small>agents</small></div>
-      <div class="tokcard" role="listitem"><img src="static/icons/ego_lane.webp" alt=""><span class="tok t-ego">&lt;EGO&gt;</span><small>my lane</small></div>
-      <div class="tokcard" role="listitem"><img src="static/icons/trajectory.webp" alt=""><span class="tok t-traj">&lt;TRAJ&gt;</span><small>8 poses, 4 s</small></div>
+    <p class="hint">Click a token type to see where it lands.</p>
+    <div class="tokgrid" role="group" aria-label="Token types">
+      <button type="button" class="tokcard c-te" data-s="TE" aria-pressed="false"><img src="static/icons/traffic_light.webp" alt=""><span class="tok t-te">&lt;TE&gt;</span><small>lights &amp; signs</small></button>
+      <button type="button" class="tokcard c-lane" data-s="LANE" aria-pressed="false"><img src="static/icons/road.webp" alt=""><span class="tok t-lane">&lt;LANE&gt;</span><small>lanes</small></button>
+      <button type="button" class="tokcard c-topo" data-s="TOPO" aria-pressed="false"><img src="static/icons/topology.webp" alt=""><span class="tok t-topo">&lt;TOPO&gt;</span><small>lane graph</small></button>
+      <button type="button" class="tokcard c-obj" data-s="OBJ" aria-pressed="false"><img src="static/icons/agents.webp" alt=""><span class="tok t-obj">&lt;OBJ&gt;</span><small>agents</small></button>
+      <button type="button" class="tokcard c-ego" data-s="EGO" aria-pressed="false"><img src="static/icons/ego_lane.webp" alt=""><span class="tok t-ego">&lt;EGO&gt;</span><small>my lane</small></button>
+      <button type="button" class="tokcard c-traj" data-s="TRAJ" aria-pressed="false"><img src="static/icons/trajectory.webp" alt=""><span class="tok t-traj">&lt;TRAJ&gt;</span><small>8 poses, 4 s</small></button>
     </div>
-    <figure class="figure wide">
-      <img src="static/img/cot_tokens.webp" alt="A real scene topology CoT: traffic-element boxes on the front camera, and lanes, successors, agents, ego lanes and the plan on the LiDAR BEV, next to their token sequences." loading="lazy">
-      <figcaption>A real CoT decoded by TopoDrive: every coordinate lands on the same 0.1&nbsp;m BEV grid as the plan.</figcaption>
-    </figure>
+    <div class="cotx" id="cotx" data-sec="ALL" data-view="both" hidden>
+      <div class="cx-bev"><img src="static/img/cot_bev.webp" width="500" height="710" alt="LiDAR bird's-eye view of an intersection, with the decoded lanes, agents and plan drawn on top."><svg viewBox="0 95 500 710" aria-hidden="true"></svg></div>
+      <div class="cx-side">
+        <div class="cx-cam"><img src="static/img/cot_front.webp" width="1280" height="547" alt="Front camera at the same intersection, with the decoded traffic lights boxed."><svg viewBox="0 40 1920 820" aria-hidden="true"></svg></div>
+        <div class="cx-panel">
+          <div class="cx-bar"><button type="button" class="cx-play" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path class="i-play" d="M4 2.5v11l9-5.5z"/><path class="i-stop" d="M3.5 3.5h9v9h-9z"/></svg><span>Watch it being written</span></button><button type="button" class="cx-all" hidden>Show all</button><span class="cx-count"></span></div>
+          <div class="cx-info" aria-live="polite"></div>
+          <div class="cx-stream" role="group" aria-label="Decoded tokens"></div>
+        </div>
+      </div>
+    </div>
+    <p class="cx-cap">A real CoT decoded by TopoDrive: every coordinate lands on the same 0.1&nbsp;m BEV grid as the plan.</p>
+    <noscript><img src="static/img/cot_tokens.webp" alt="A real scene topology CoT drawn on the front camera and the LiDAR BEV, next to its token sequences." style="width:100%"></noscript>
   </div>
 </section>
 
@@ -303,6 +313,8 @@
 </footer>
 
 <script src="static/leaderboard.js?v=20261214e"></script>
+<script src="static/cot_data.js?v=20261215b"></script>
+<script src="static/cot.js?v=20261215b"></script>
 <script src="static/skills.js?v=20261214e"></script>
 <script src="static/film.js?v=20261214e"></script>
 <script>
