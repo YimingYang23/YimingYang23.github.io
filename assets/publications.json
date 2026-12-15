@@ -9,7 +9,12 @@
     "year": 2026,
     "image": "assets/agentic-driving-framework.webp",
     "topic": "Autonomous driving",
-    "links": [],
+    "links": [
+      {
+        "label": "Project page",
+        "url": "https://yimingyang23.github.io/TopoDrive-Harness/?v=b"
+      }
+    ],
     "demo": "agentic",
     "venue": "Under review"
   },

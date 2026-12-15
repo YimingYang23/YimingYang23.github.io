@@ -69,4 +69,4 @@ The hourly workflow publishes only `totals.visitors` and update metadata. No cou
 
 Added the SYNTAX scoring medical AI preprint (arXiv:2609.23553), with its framework and code link, to both homepage languages and CVs on November 16, 2026. At that point there were 24 website research entries; the first/co-first-author selection remains 11.
 
-The Agentic Driving tab defaults to the page language and offers both narrated films with independent chapter timings. The paper card uses a local demo anchor only. Use the corresponding field for co-corresponding authors.
+The Agentic Driving tab defaults to the page language and offers both narrated films with independent chapter timings. The paper card links to the project page and the local demo. Use the corresponding field for co-corresponding authors.

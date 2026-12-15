@@ -9,6 +9,7 @@ root = Path(__file__).resolve().parents[1]
 publications = json.loads((root / 'assets/publications.json').read_text(encoding='utf-8'))
 bib = (root / 'files/CoPo-KDD2026.bib').read_text(encoding='utf-8')
 escape = html.escape
+link_icons = {'Code': 'github', 'Project page': 'globe'}
 cards = []
 for paper in publications:
     first_author = paper['authors'].split(',')[0].strip().rstrip('*').strip()
@@ -32,7 +33,7 @@ for paper in publications:
     else:
         illustration = f'<div class="paper-image">{illustration}</div>'
     links = ''.join(
-        f'<a href="{escape(link["url"])}"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#{"github" if link["label"] == "Code" else "book"}"></use></svg>{escape(link["label"])} <span aria-hidden="true">↗</span></a>'
+        f'<a href="{escape(link["url"])}"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#{link_icons.get(link["label"], "book")}"></use></svg>{escape(link["label"])} <span aria-hidden="true">↗</span></a>'
         for link in paper['links']
     )
     if paper.get('demo'):
