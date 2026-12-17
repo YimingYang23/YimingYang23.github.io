@@ -108,7 +108,7 @@ for button in s.select('[data-scene]'):
  button['aria-label']=('时序建模 ' if button.find_parent(class_='demo-panel')['data-project']=='surround-view' else 'VLM 理解 ')+button.span.get_text(strip=True)
 for venue in s.select('.venue'):
  if venue.get_text().startswith('Preprint'):venue.string=venue.get_text().replace('Preprint','预印本')
-s.select_one('[data-news="topomind"] p').replace_with(BeautifulSoup('<p><strong>TopoMind</strong> 被 <strong>ICLR 2027</strong> 录用。</p>','html.parser'))
+s.select_one('[data-news="iclr2027"] p').replace_with(BeautifulSoup('<p><strong>TopoMind</strong> 和 <strong>AskGeo</strong> 被 <strong>ICLR 2027</strong> 录用。</p>','html.parser'))
 s.select_one('[data-news="topox"] p').clear()
 s.select_one('[data-news="topox"] p').append(BeautifulSoup('<a href="https://github.com/YimingYang23/TopoX"><strong>TopoX</strong></a> 被 <strong>KDD 2027</strong> 录用，代码与预训练权重已开源。','html.parser'))
 s.select_one('[data-news="qe"] p').clear()

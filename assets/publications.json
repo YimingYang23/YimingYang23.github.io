@@ -50,6 +50,15 @@
     "topic": "Autonomous driving"
   },
   {
+    "title": "AskGeo: Learning to Query Geometry Models for Spatial Reasoning",
+    "authors": "Yueru Luo, Changqing Zhou, Wending Zhou, Yiming Yang, Junjie Wang, Jiaqi Mao, Shuguang Cui, Bingbing Liu, Xu Yan, Zhen Li",
+    "venue": "ICLR 2027",
+    "year": 2027,
+    "image": "assets/askgeo-framework.webp",
+    "links": [],
+    "topic": "Embodied AI"
+  },
+  {
     "title": "Geometry-Guided Representations for Coherent Lane and Traffic Topology Reasoning in Driving Scenes",
     "authors": "Yueru Luo, Changqing Zhou, Yiming Yang, Erlong Li, Chao Zheng, Shuguang Cui, Zhen Li",
     "venue": "KDD 2026",

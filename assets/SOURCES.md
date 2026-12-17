@@ -21,3 +21,5 @@
 
 
 - TopoDrive-Harness uses the author-supplied method diagram (Figure 2), English story cut and Chinese V5 film with their respective chapter stills. Both videos are full-length 1080p copies for web playback.
+
+- AskGeo (ICLR 2027) uses Figure 2 of the author-supplied manuscript and the author order provided by Yiming Yang. The review PDF is excluded.
