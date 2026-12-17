@@ -37,6 +37,19 @@
     "topic": "Autonomous driving"
   },
   {
+    "title": "TopoMind: Unifying Lane Topology Reasoning and Understanding on Driving Scenes",
+    "authors": "Yihuan Yao, Yiming Yang, Hongbin Lin, Chuang Yang, Chao Zhan, Suzhong Fu, Chao Zheng, Chen Lv, Shuguang Cui, Zhen Li",
+    "equal_contribution": [
+      "Yihuan Yao",
+      "Yiming Yang"
+    ],
+    "venue": "ICLR 2027",
+    "year": 2027,
+    "image": "assets/topomind-motivation.webp",
+    "links": [],
+    "topic": "Autonomous driving"
+  },
+  {
     "title": "Geometry-Guided Representations for Coherent Lane and Traffic Topology Reasoning in Driving Scenes",
     "authors": "Yueru Luo, Changqing Zhou, Yiming Yang, Erlong Li, Chao Zheng, Shuguang Cui, Zhen Li",
     "venue": "KDD 2026",
@@ -74,19 +87,6 @@
         "url": "https://github.com/Hongbin98/RoXDrive"
       }
     ],
-    "topic": "Autonomous driving"
-  },
-  {
-    "title": "TopoMind: Unifying Lane Topology Reasoning and Understanding on Driving Scenes",
-    "authors": "Yihuan Yao, Yiming Yang, Hongbin Lin, Chuang Yang, Chao Zhan, Suzhong Fu, Chao Zheng, Chen Lv, Shuguang Cui, Zhen Li",
-    "equal_contribution": [
-      "Yihuan Yao",
-      "Yiming Yang"
-    ],
-    "venue": "Under review",
-    "year": 2026,
-    "image": "assets/topomind-motivation.webp",
-    "links": [],
     "topic": "Autonomous driving"
   },
   {

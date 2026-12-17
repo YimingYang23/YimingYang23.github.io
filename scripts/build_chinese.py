@@ -13,6 +13,7 @@ s.select_one('meta[name=description]')['content']='Yiming Yang，香港中文大
 s.select_one('meta[property="og:title"]')['content']=s.title.string
 s.select_one('meta[property="og:description"]')['content']='研究论文、动态演示与学术经历。香港中文大学（深圳）· 正在南洋理工大学 AutoMan Lab 访问。'
 translations={
+'DEC 2026':'2026 年 12 月',
 'Project page':'项目主页',
 'Agentic Driving':'智能体驾驶','Video language':'视频语言','Video chapters':'视频章节','Watch demo':'观看演示',
 '† Co-corresponding authors':'† 共同通讯作者',
@@ -107,6 +108,7 @@ for button in s.select('[data-scene]'):
  button['aria-label']=('时序建模 ' if button.find_parent(class_='demo-panel')['data-project']=='surround-view' else 'VLM 理解 ')+button.span.get_text(strip=True)
 for venue in s.select('.venue'):
  if venue.get_text().startswith('Preprint'):venue.string=venue.get_text().replace('Preprint','预印本')
+s.select_one('[data-news="topomind"] p').replace_with(BeautifulSoup('<p><strong>TopoMind</strong> 被 <strong>ICLR 2027</strong> 录用。</p>','html.parser'))
 s.select_one('[data-news="topox"] p').clear()
 s.select_one('[data-news="topox"] p').append(BeautifulSoup('<a href="https://github.com/YimingYang23/TopoX"><strong>TopoX</strong></a> 被 <strong>KDD 2027</strong> 录用，代码与预训练权重已开源。','html.parser'))
 s.select_one('[data-news="qe"] p').clear()
