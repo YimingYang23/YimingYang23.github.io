@@ -9,7 +9,7 @@
 <meta property="og:description" content="A driving VLA harness with scene topology chain-of-thought. NAVSIM navtest: 93.8 PDMS, 92.4 EPDMS with a frozen 2B VLA.">
 <meta property="og:image" content="https://yimingyang23.github.io/TopoDrive-Harness/static/img/teaser.webp">
 <link rel="icon" href="static/img/topodrive_icon.svg">
-<link rel="stylesheet" href="static/style.css?v=20261219a">
+<link rel="stylesheet" href="static/style.css?v=20261215b">
 </head>
 <body>
 
@@ -20,7 +20,6 @@
     <a href="#method">Method</a>
     <a href="#skills">Skills</a>
     <a href="#results">Results</a>
-    <a href="#closed-loop">Closed loop</a>
     <a href="#examples">Examples</a>
     <a href="#video">Video</a>
     <a href="#bibtex">BibTeX</a>
@@ -239,37 +238,6 @@
     <div class="ab" role="listitem"><img src="static/icons/scene_parse.webp" alt=""><span class="ab-n neg">−1.7</span><span class="ab-u">PDMS</span><span class="ab-l">without the CoT evidence</span></div>
   </div>
 
-  <h2 class="mt2" id="closed-loop">Bench2Drive closed loop</h2>
-  <p class="lead-s">The same frozen model in CARLA. Closed loop adds a memory of the scene and action skills
-    (obey, cross, borrow, yield, recover) on top of Draft / Verify / Select.</p>
-
-  <div class="viz-root" id="b2d">
-    <div class="viz-controls" role="group" aria-label="Bench2Drive leaderboard controls">
-      <div class="seg" role="radiogroup" aria-label="Metric">
-        <button type="button" role="radio" aria-checked="true" data-metric="ds">Driving Score</button>
-        <button type="button" role="radio" aria-checked="false" data-metric="sr">Success Rate</button>
-        <button type="button" role="radio" aria-checked="false" data-metric="ab">Multi-ability</button>
-      </div>
-      <div class="seg" role="radiogroup" aria-label="View">
-        <button type="button" role="radio" aria-checked="true" data-view="chart">Chart</button>
-        <button type="button" role="radio" aria-checked="false" data-view="table">Table</button>
-      </div>
-    </div>
-    <div class="legend" id="b2d-legend" aria-label="Method families"></div>
-    <div class="lb-chart" id="b2d-chart" role="img" aria-label="Ranked bar chart of Bench2Drive V0.0.4 results"></div>
-    <div class="lb-table" id="b2d-table" hidden></div>
-    <div class="viz-tip" id="b2d-tip" role="tooltip" hidden></div>
-    <p class="note" id="b2d-note"></p>
-  </div>
-
-  <h3 class="mt">What the harness changes in closed loop</h3>
-  <div class="ablate" role="list">
-    <div class="ab" role="listitem"><img src="static/icons/gauge.webp" alt=""><span class="ab-n pos">70.4→94.9</span><span class="ab-u">DS</span><span class="ab-l">same frozen model, 220 routes</span></div>
-    <div class="ab" role="listitem"><img src="static/icons/agents.webp" alt=""><span class="ab-n pos">97→12</span><span class="ab-u">routes</span><span class="ab-l">with a vehicle collision</span></div>
-    <div class="ab" role="listitem"><img src="static/icons/traffic_light.webp" alt=""><span class="ab-n pos">16→6</span><span class="ab-u">routes</span><span class="ab-l">running a red light</span></div>
-    <div class="ab" role="listitem"><img src="static/icons/route_map.webp" alt=""><span class="ab-n pos">26→6</span><span class="ab-u">routes</span><span class="ab-l">timed out or blocked</span></div>
-  </div>
-
   </div>
 </section>
 
@@ -345,7 +313,6 @@
 </footer>
 
 <script src="static/leaderboard.js?v=20261214e"></script>
-<script src="static/b2d.js?v=20261219a"></script>
 <script src="static/cot_data.js?v=20261215b"></script>
 <script src="static/cot.js?v=20261215b"></script>
 <script src="static/skills.js?v=20261214e"></script>
