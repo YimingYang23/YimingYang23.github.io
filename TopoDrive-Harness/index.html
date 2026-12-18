@@ -9,7 +9,7 @@
 <meta property="og:description" content="A driving VLA harness with scene topology chain-of-thought. NAVSIM navtest: 93.8 PDMS, 92.4 EPDMS with a frozen 2B VLA.">
 <meta property="og:image" content="https://yimingyang23.github.io/TopoDrive-Harness/static/img/teaser.webp">
 <link rel="icon" href="static/img/topodrive_icon.svg">
-<link rel="stylesheet" href="static/style.css?v=20261219c">
+<link rel="stylesheet" href="static/style.css?v=20261219a">
 </head>
 <body>
 
@@ -270,39 +270,8 @@
     <div class="ab" role="listitem"><img src="static/icons/route_map.webp" alt=""><span class="ab-n pos">26→6</span><span class="ab-u">routes</span><span class="ab-l">timed out or blocked</span></div>
   </div>
 
-  <h3 class="mt">Closed loop, one route at a time</h3>
-  <figure class="b2d-demo">
-    <img src="static/b2d/borrow_play.webp?v=20261219a" alt="Animated LiDAR BEV of an accident on a two-way road: the model's plan (red) drives into the blocked lane; the harness waits for the oncoming lane to clear, passes and returns (green)." loading="lazy">
-    <figcaption><span class="k k-red"></span>model's greedy plan <span class="k k-green"></span>plan the harness drives <span class="k k-amber"></span>route lanes from the CoT
-      · bar: who drives, over the whole route. Accident on a two-way road: the greedy model collides (DS 21.6); with the harness, DS 100.</figcaption>
-  </figure>
-
-  <h3 class="mt">Five action skills · click one</h3>
-  <ul class="b2d-skills">
-    <li><button type="button" class="b2d-skill" data-k="obey"><img src="static/icons/traffic_light.webp" alt="">Obey<span>lights, stop signs</span></button></li>
-    <li><button type="button" class="b2d-skill" data-k="cross"><img src="static/icons/agents.webp" alt="">Cross<span>junctions, merges</span></button></li>
-    <li><button type="button" class="b2d-skill" data-k="borrow"><img src="static/icons/road.webp" alt="">Borrow<span>pass a blocked lane</span></button></li>
-    <li><button type="button" class="b2d-skill" data-k="yield_"><img src="static/icons/crosswalk.webp" alt="">Yield<span>pedestrians, ambulances</span></button></li>
-    <li><button type="button" class="b2d-skill" data-k="recover"><img src="static/icons/execution.webp" alt="">Recover<span>leave a stand-still</span></button></li>
-  </ul>
-
-  <h3 class="mt">Who drives the car</h3>
-  <figure class="figure b2d-share"><img src="static/b2d/share.webp?v=20261219a" alt="Share of plan requests driven by the model's greedy plan, Draft candidates, Verify brakes and the five action skills; split into moving and standing." loading="lazy">
-    <figcaption>24,696 plan requests on the 220 routes. While moving, the frozen model's own plan drives two thirds of the time; while standing, the skills decide when to go.</figcaption></figure>
-
   </div>
 </section>
-
-<dialog class="skill-dlg b2d-dlg" id="b2d-dlg" aria-labelledby="bd-title">
-  <form method="dialog" class="sd-close-f"><button type="button" class="sd-close" id="bd-close" aria-label="Close">×</button></form>
-  <div class="sd-head"><img id="bd-icon" src="" alt=""><div><p class="sd-group">Bench2Drive · action skill</p><h3 id="bd-title"></h3></div></div>
-  <p class="sd-what" id="bd-what"></p>
-  <ul class="sd-how" id="bd-how"></ul>
-  <div class="bd-stats" id="bd-stats"></div>
-  <div class="bd-media"><img id="bd-play" src="" alt=""><img id="bd-strip" src="" alt=""></div>
-  <p class="bd-cap" id="bd-cap"></p>
-  <div class="sd-nav"><button type="button" id="bd-prev">← previous</button><button type="button" id="bd-next">next →</button></div>
-</dialog>
 
 <section class="wrap" id="examples">
   <p class="kicker">Examples</p>
@@ -376,8 +345,7 @@
 </footer>
 
 <script src="static/leaderboard.js?v=20261214e"></script>
-<script src="static/b2d.js?v=20261219b"></script>
-<script src="static/b2d_skills.js?v=20261219a"></script>
+<script src="static/b2d.js?v=20261219a"></script>
 <script src="static/cot_data.js?v=20261215b"></script>
 <script src="static/cot.js?v=20261215b"></script>
 <script src="static/skills.js?v=20261214e"></script>

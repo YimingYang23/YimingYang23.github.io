@@ -3,23 +3,24 @@
    Ours: one run of every route; ability mean from the official ability script. */
 (function () {
   var FAM = [
-    { key: 't2d', name: 'trained on Think2Drive data', cls: 'f-e2e' },
-    { key: 'pdm', name: 'trained on PDM-Lite data', cls: 'f-wm' }
+    { key: 'e2e', name: 'End-to-end planner', cls: 'f-e2e' },
+    { key: 'vla', name: 'Driving VLA', cls: 'f-ar' }
   ];
   // [name, family, DS, SR, multi-ability mean (null = not reported)]
   var ROWS = [
-    ['AD-MLP', 't2d', 35.39, 0.00, 9.07],
-    ['VAD', 't2d', 38.65, 17.27, 19.30],
-    ['UniAD', 't2d', 38.69, 19.09, 20.87],
-    ['TCP', 't2d', 51.44, 26.36, 37.10],
-    ['ThinkTwice', 't2d', 52.84, 27.73, 40.09],
-    ['DriveAdapter', 't2d', 54.96, 30.45, 43.08],
-    ['DriveTransformer', 't2d', 60.20, 35.91, 36.05],
-    ['Drive-π0', 't2d', 69.71, 45.91, 47.52],
-    ['SimLingo', 'pdm', 86.55, 70.45, 71.34],
-    ['AgentMoT', 'pdm', 92.33, 82.73, 84.79],
-    ['TopoDrive (greedy)', 't2d', 70.35, 46.82, 49.52],
-    ['TopoDrive-Harness', 't2d', 94.93, 88.64, 85.25]
+    ['AD-MLP', 'e2e', 35.39, 0.00, 9.07],
+    ['VAD', 'e2e', 38.65, 17.27, 19.30],
+    ['UniAD', 'e2e', 38.69, 19.09, 20.87],
+    ['TCP', 'e2e', 51.44, 26.36, 37.10],
+    ['ThinkTwice', 'e2e', 52.84, 27.73, 40.09],
+    ['DriveAdapter', 'e2e', 54.96, 30.45, 43.08],
+    ['DriveTransformer', 'e2e', 60.20, 35.91, 36.05],
+    ['LEAD', 'e2e', 95.59, 87.28, 81.84],
+    ['Drive-π0', 'vla', 69.71, 45.91, 47.52],
+    ['SimLingo', 'vla', 86.55, 70.45, 71.34],
+    ['AgentMoT', 'vla', 92.33, 82.73, 84.79],
+    ['TopoDrive (greedy)', 'vla', 70.35, 46.82, 49.52],
+    ['TopoDrive-Harness', 'vla', 94.93, 88.64, 85.25]
   ];
   var MET = {
     ds: { col: 2, name: 'Driving Score', lo: 30, hi: 100, ticks: [40, 60, 80, 100] },
@@ -65,14 +66,13 @@
     chart.innerHTML = html;
     chart.setAttribute('aria-label', 'Ranked bar chart of Bench2Drive V0.0.4 ' + M.name + ', ' + rs.length + ' methods; best is ' + rs[0][0] + ' at ' + fmt(val(rs[0])));
 
-    table.innerHTML = '<table class="tbl"><thead><tr><th>#</th><th>Method</th><th>Training data</th><th>DS</th><th>SR (%)</th><th>Ability mean (%)</th></tr></thead><tbody>' +
+    table.innerHTML = '<table class="tbl"><thead><tr><th>#</th><th>Method</th><th>Family</th><th>DS</th><th>SR (%)</th><th>Ability mean (%)</th></tr></thead><tbody>' +
       rs.map(function (r, i) {
         return '<tr' + (isOurs(r) ? ' class="ours"' : '') + '><td>' + (i + 1) + '</td><td>' + r[0] + '</td><td>' + famOf[r[1]].name +
           '</td><td>' + fmt(r[2]) + '</td><td>' + fmt(r[3]) + '</td><td>' + (r[4] == null ? '–' : fmt(r[4])) + '</td></tr>';
       }).join('') + '</tbody></table>';
 
-    note.innerHTML = 'Bench2Drive V0.0.4, 220 evaluation routes, CARLA 0.9.15. Colour = the expert that collected the training data: ' +
-      'the official Think2Drive set (ours too) or PDM-Lite, which gives higher closed-loop scores. Other methods as in the official V0.0.4 release; ' +
+    note.innerHTML = 'Bench2Drive V0.0.4, 220 evaluation routes, CARLA 0.9.15. Other methods as in the official V0.0.4 release; ' +
       'AgentMoT from its paper. Ours: the same frozen TopoDrive model with and without the harness, one run of every route.';
   }
 
