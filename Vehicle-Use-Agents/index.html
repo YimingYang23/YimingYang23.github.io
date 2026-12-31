@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vehicle-Use Agents</title>
+<meta name="description" content="An off-the-shelf frontier model plans a car's motion. A harness simulates the plan, reports what would go wrong, and the model fixes it.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vehicle-Use Agents">
+<meta property="og:description" content="Frontier models get the car keys. Code test-drives every plan first.">
+<meta property="og:image" content="https://yimingyang23.github.io/Vehicle-Use-Agents/static/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2743D2">
+<link rel="icon" href="static/img/favicon.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass+Mono:wght@500;700&family=Overpass:ital,wght@0,400..900;1,400..700&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="static/style.css?v=22">
+</head>
+<body>
+<a class="skip" href="#live">Skip to content</a>
+<svg id="trail" aria-hidden="true"><path id="ribbon"/><g id="minicar"><rect x="-23" y="-12" width="46" height="24" rx="8"/><rect class="g" x="2" y="-8.5" width="9" height="17" rx="3"/><rect class="g" x="-16" y="-7.5" width="6" height="15" rx="2.5"/><circle cx="-3" cy="0" r="3.6"/></g></svg>
+
+<header class="hero">
+  <nav class="wrap nav" aria-label="Sections">
+    <a href="#live">Watch</a><a href="#how">How</a><a href="#drive">Play</a><a href="#results">Results</a><a href="#road">Road</a>
+  </nav>
+  <div class="wrap hero-in">
+    <div class="hero-text">
+      <h1>Vehicle&#8209;Use <span>Agents</span></h1>
+      <p class="lead">Frontier models get the car keys. Code test-drives every plan first.</p>
+      <p class="cta"><a class="btn main" href="#live">Watch it drive</a><a class="btn" href="#drive">Beat the robot</a></p>
+      <div class="entries" aria-label="Paper, code and more"><a class="entry" data-link="paper"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg>Paper</a><a class="entry" data-link="arxiv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4l14 16M19 4L5 20"/></svg>arXiv</a><a class="entry" data-link="code"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg>Code</a><a class="entry" data-link="video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM10 9l5 3-5 3z"/></svg>Video</a><a class="entry" href="#cite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17V9l3-3M5 11h5v6H5M14 17V9l3-3M14 11h5v6h-5"/></svg>Cite</a></div>
+      <p class="paper">Vehicle-Use Agents Turn Off-the-Shelf Frontier Models into Driving Planners. Anonymous authors.</p>
+    </div>
+    <div class="hero-car">
+      <svg id="car" viewBox="0 0 1536 1024" role="group" aria-label="Three robots, one per frontier model, sitting in a self-driving car">
+        <g class="ping"><ellipse cx="737" cy="92" rx="60" ry="22"/><ellipse cx="737" cy="92" rx="60" ry="22"/><ellipse cx="737" cy="92" rx="60" ry="22"/></g>
+        <image href="static/img/hero.webp" width="1536" height="1024"/>
+        <clipPath id="ground"><rect x="700" y="780" width="900" height="400"/></clipPath><g clip-path="url(#ground)"><path id="ribbon2"/></g>
+        <g id="hero-eyes"></g>
+        <g id="hero-hot"></g>
+      </svg>
+      <p class="say" id="say" role="status">Tap a robot</p>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="live" class="live loading">
+  <div class="wrap">
+    <ul class="cluster">
+      <li><svg class="gauge" viewBox="0 0 120 70" aria-hidden="true"><path class="g0" pathLength="100" d="M12 62A48 48 0 0 1 108 62"/><path class="g1" pathLength="100" d="M12 62A48 48 0 0 1 108 62"/></svg><p><b id="c-pdms"></b>PDMS, up from <span id="c-alone"></span></p></li>
+      <li><b class="odo" aria-hidden="true"><i>0</i><i>0</i><i>0</i></b><p><b>Zero</b>weights trained</p></li>
+      <li><span class="marks" id="c-marks"></span><p><b>Five</b>models, one harness</p></li>
+      <li><p><b>12,146</b>test frames</p></li>
+    </ul>
+    <h2>Buckle up, it drives</h2>
+    <p class="intro">Closed loop in CARLA: GPT-6.3 Astra looks, plans, gets checked, and moves the car.</p>
+    <div class="cockpit">
+      <div class="view"><canvas id="cam" role="img" aria-label="Front camera with the agent's boxes, lanes and plan"></canvas><p class="tag"><b id="tl"></b><span id="bench"></span></p><p class="lamp" id="lamp" aria-hidden="true"><i></i><i></i><i></i></p><p class="between" id="between">Between looks: LiDAR view</p><p class="load" id="load"><i></i></p></div>
+      <div class="map"><canvas id="bev" role="img" aria-label="LiDAR map from above with the moving car"></canvas></div>
+      <div class="brain"><span class="bot" data-bot="codex" id="live-bot"></span><div><p id="words"></p><p class="rep"><span id="rep"></span></p></div></div>
+      <div class="dial"><svg viewBox="0 0 120 84" aria-hidden="true"><path class="g0" pathLength="100" d="M18 78A48 48 0 1 1 102 78"/><path class="g1" id="needle" pathLength="100" d="M18 78A48 48 0 1 1 102 78"/></svg><p><b id="mph">0.0</b>m/s</p><p class="cnt"><span><b id="looks">0</b> looks</span><span><b id="fixes">0</b> plans sent back</span></p></div>
+      <div class="deck">
+        <button id="play" type="button" aria-label="Play"></button>
+        <div class="line"><div class="tape" id="tape"></div><i class="head" id="head"></i><input id="seek" type="range" min="0" max="1" step="0.05" value="0" aria-label="Time in the drive"></div>
+        <button id="spd" type="button" aria-label="Playback speed">2×</button><button id="ink" type="button" aria-pressed="true">Agent view</button>
+        <ul class="skills" id="skills" aria-label="Skill in use"></ul><p class="cut">plan sent back</p>
+      </div>
+    </div>
+    <div class="picks" id="picks"></div>
+  </div>
+</section>
+
+<section id="how" class="sec how">
+  <div class="wrap">
+    <h2>Crash in code, not on the road</h2>
+    <ol class="loop">
+      <li><svg viewBox="0 0 48 48"><path d="M4 24s7-13 20-13 20 13 20 13-7 13-20 13S4 24 4 24z"/><circle cx="24" cy="24" r="6"/></svg><b>See</b><span>camera + LiDAR</span></li>
+      <li><svg viewBox="0 0 48 48"><path d="M14 44C14 28 34 30 34 12"/><path d="M27 17l7-8 7 8"/><circle cx="14" cy="40" r="3.5"/></svg><b>Plan</b><span>next 4 seconds</span></li>
+      <li class="c"><svg viewBox="0 0 48 48"><rect x="5" y="9" width="38" height="26" rx="4"/><path d="M17 43h14M14 26l5-7h10l5 7v3H14z"/></svg><b>Simulate</b><span>code drives it first</span></li>
+      <li class="c"><svg viewBox="0 0 48 48"><path d="M24 6l20 35H4zM24 19v11"/><circle cx="24" cy="35.5" r="1"/></svg><b>Report</b><span>where, when, how much</span></li>
+      <li><svg viewBox="0 0 48 48"><path d="M40 20A17 17 0 1 0 41 27"/><path d="M41 9v11H30"/><path d="M17 25l5 5 9-10"/></svg><b>Fix</b><span>the model rewrites it</span></li>
+    </ol>
+    <div class="replay" id="replay">
+      <div class="tabs" role="tablist" aria-label="Four checks, one real case each"></div>
+      <div class="stage" role="tabpanel" id="stage" tabindex="0">
+        <div><div class="bev">
+          <img class="b0" alt=""><img class="b1" alt="">
+          <span class="score"></span>
+        </div>
+        <ul class="key"><li class="k-car">the car</li><li class="k-red">first plan</li><li class="k-org">revised plan</li><li class="k-veh">vehicles</li><li class="k-lane">lanes</li><li class="k-pt">LiDAR</li></ul></div>
+        <div class="talk">
+          <img class="photo" alt="">
+          <div class="chat" aria-live="polite"></div>
+          <button class="btn small again" type="button">Replay</button>
+        </div>
+      </div>
+    </div>
+    <div class="tell">
+      <h3>Say it with numbers</h3>
+      <p>What the model hears back, and the PDMS it reaches. GPT-6.3 Astra.</p>
+      <ol id="tell"></ol>
+    </div>
+  </div>
+</section>
+
+<section id="second" class="sec second">
+  <div class="wrap two">
+    <div>
+      <h2>Second opinion</h2>
+      <p class="intro">A public scoring network, DrivoR, rates the plan and four small changes of it. The model reads the table and decides.</p>
+      <img class="photo" src="static/img/a008_front.webp" width="960" height="388" loading="lazy" alt="Following a white minivan between a black pickup and a barrier in Las Vegas">
+    </div>
+    <div class="rate">
+      <div class="looks" role="group" aria-label="Choose a look"></div>
+      <table id="rate"><thead></thead><tbody></tbody></table>
+      <div class="bubble agent" id="rate-say"></div>
+    </div>
+  </div>
+</section>
+
+<section id="drive" class="sec game">
+  <div class="wrap">
+    <h2>Your turn</h2>
+    <p class="intro">Drag the dots. Pass the truck, mind the curb, let the little robot cross.</p>
+    <div class="road-box"><svg id="toy" viewBox="0 0 1120 330" aria-label="A toy street seen from above. Three handles set the car's position after 1.3, 2.7 and 4 seconds."></svg></div>
+    <div class="dash">
+      <div class="coach"><span class="bot" data-bot="claude" id="coach"></span><p class="bubble code" id="verdict" role="status"></p></div>
+      <ul class="checks" id="checks"></ul>
+      <div class="btns"><button class="btn main" id="go" type="button">Drive this plan</button><button class="btn" id="hint" type="button">Let the robot fix it</button><button class="btn" id="reset" type="button">Start over</button></div>
+    </div>
+  </div>
+</section>
+
+<section id="results" class="sec race">
+  <div class="wrap">
+    <h2>Same weights, better driving</h2>
+    <div class="race-head">
+      <p class="intro">NAVSIM navtest, 12,146 frames. Higher is better, 100 is the maximum.</p>
+      <div class="seg met" role="group" aria-label="Metric"><button type="button" data-m="pdms" aria-pressed="true">PDMS</button><button type="button" data-m="epdms" aria-pressed="false">EPDMS</button></div>
+    </div>
+    <ol class="cards" id="cards"></ol>
+    <div class="rank-head"><h3>Next to trained planners</h3><ul class="who"><li class="w-us">frozen model + harness</li><li class="w-tr">trained on driving</li><li class="w-hu">human</li></ul></div>
+    <div class="rank" id="rank"></div>
+    <p class="fine" id="rank-note"></p>
+    <div class="mist">
+      <div><h3>Fewer mistakes</h3><p>Frames that lose points, out of 12,146. GPT-6.3 Astra. <span class="m-a">Second try without feedback</span> <span class="m-b">Full agent</span></p></div>
+      <div class="mbars" id="mist"></div>
+    </div>
+    <details class="more"><summary>All sub-scores</summary><div class="scroll"><table class="tb" id="board"></table></div><p class="fine">Tap a column to sort. Published scores, as listed in the paper. * Likely an earlier evaluator. † Checkpoint and evaluator unspecified.</p></details>
+  </div>
+</section>
+
+<section class="sec drivers">
+  <div class="wrap">
+    <h2>Same rules, own style</h2>
+    <div class="styles" id="styles"></div>
+    <p class="fine">Navtest, measured feedback only. The person is the human driver of the same frames.</p>
+  </div>
+</section>
+
+<section id="road" class="sec road">
+  <div class="wrap">
+    <h2>Real streets, real mess</h2>
+    <p class="intro">Recorded NAVSIM drives. Boxes, plan and words: GPT-6.3 Astra.</p>
+    <div class="show" id="show">
+      <div class="screen"><img alt=""><div class="over"><span class="chip"></span><p class="quote"></p></div></div>
+      <div class="cap"><p class="ttl"></p><div class="dots" role="group" aria-label="Moments of this scene"></div></div>
+    </div>
+    <div class="thumbs" id="thumbs"></div>
+    <ul class="key"><li class="k-vb">vehicles</li><li class="k-ped">people and animals</li><li class="k-cyc">riders</li><li class="k-obs">obstacles</li><li class="k-lane">lanes</li><li class="k-org">plan</li></ul>
+  </div>
+</section>
+</main>
+
+<footer class="end">
+  <div class="wrap">
+    <div class="cite" id="cite"><h2>Cite</h2>
+<pre id="bib">@misc{vehicleuseagents,
+  title  = {Vehicle-Use Agents Turn Off-the-Shelf
+            Frontier Models into Driving Planners},
+  author = {Anonymous},
+  note   = {Under review},
+  year   = {2026}
+}</pre><button class="btn small" id="copy" type="button">Copy BibTeX</button></div>
+    <p class="thanks">Scenes from <a href="https://github.com/autonomousvision/navsim">NAVSIM</a>, <a href="https://github.com/Thinklab-SJTU/Bench2Drive">Bench2Drive</a> and Fail2Drive in <a href="https://carla.org">CARLA</a>. Robots drawn with an image model. Product names and marks belong to their owners.</p>
+    <div class="parked" id="parked"><span class="bot" data-bot="gemini"></span><span class="bot" data-bot="codex"></span><span class="bot" data-bot="claude"></span></div>
+  </div>
+</footer>
+<noscript><p style="padding:1rem">The replays and the driving game need JavaScript.</p></noscript>
+<script src="static/data.js?v=22"></script>
+<script src="static/drives.js?v=22"></script>
+<script src="static/app.js?v=22"></script>
+<script src="static/player.js?v=22"></script>
+</body>
+</html>
