@@ -356,20 +356,41 @@ for (const q of V.style) {
   }
 }
 
-/* ---------------------------------------------------------------- on the road */
-const scr = $(".screen"); let sc = 0, mo = 0, timer = 0, vis = false, held = false;
-V.road.forEach((s, i) => { const b = h("button", "", null, $("#thumbs")); b.type = "button"; const m = h("img", "", null, b); m.loading = "lazy"; m.src = IMG + s.fr[0].img; m.alt = ""; h("span", "", s.title, b); b.onclick = () => { held = false; scene(i, 0); }; });
-function scene(i, j) {
-  sc = i; mo = j; const s = V.road[i], f = s.fr[j];
-  $("img", scr).src = IMG + f.img; $("img", scr).alt = `${s.title}, ${s.where}. The agent's boxes and plan on the front camera image.`;
-  $(".quote").textContent = "“" + f.say + "”"; $(".chip").textContent = (f.t ? f.t + ", " : "") + f.v;
-  $(".ttl").innerHTML = ""; h("span", "", s.set === "CARLA" ? s.where + ", CARLA" : s.where, $(".ttl")); $(".ttl").append(s.title);
-  const D = $(".dots"); D.replaceChildren(); if (s.fr.length > 1) s.fr.forEach((q, k) => { const b = h("button", "", q.t, D); b.type = "button"; b.setAttribute("aria-pressed", k === j); b.onclick = () => { held = true; scene(i, k); D.children[k].focus(); }; });
-  [...$("#thumbs").children].forEach((b, k) => b.setAttribute("aria-pressed", k === i));
-  clearTimeout(timer); if (vis && !held && !still && s.fr.length > 1) timer = setTimeout(() => scene(i, (j + 1) % s.fr.length), 2600);
+/* ---------------------------------------------------------------- on the road: logged stretches, one answer every half second */
+{
+  const scr = $(".screen"), im = $("img", scr), bar = $("#rbar"), btn = $("#rplay"), STEP = 400;
+  const src = (s, j) => `static/road/a${s.a + j}.webp`, kept = {};
+  let sc = 0, j = 0, on = !still, vis = false, timer = 0;
+  const load = i => kept[i] ??= V.road[i].v.map((_, k) => { const m = new Image(); m.src = src(V.road[i], k); return m; });
+  V.road.forEach((s, i) => { const b = h("button", "", null, $("#thumbs")); b.type = "button"; const m = h("img", "", null, b); m.loading = "lazy"; m.src = src(s, s.cover); m.alt = ""; h("span", "", s.title, b); b.onclick = () => { on = !still; open(i); }; });
+  function draw() {
+    const s = V.road[sc], q = s.say.filter(x => x[0] <= j).pop()[1];
+    im.src = src(s, j); $(".chip").textContent = `${(j / 2).toFixed(1)} s, ${s.v[j].toFixed(1)} m/s`;
+    if ($(".quote").dataset.q !== q) { $(".quote").dataset.q = q; $(".quote").textContent = "“" + q + "”"; }
+    bar.value = j; bar.style.setProperty("--p", j / (s.v.length - 1) * 100 + "%"); bar.setAttribute("aria-valuetext", (j / 2).toFixed(1) + " seconds");
+  }
+  function icon() { btn.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${on ? "M6 4h4v16H6zM14 4h4v16h-4z" : "M7 4l13 8-13 8z"}"/></svg>`; btn.setAttribute("aria-label", on ? "Pause" : "Play"); }
+  function run() {
+    clearTimeout(timer); if (!vis || !on) return;
+    const n = V.road[sc].v.length;
+    timer = setTimeout(() => {
+      if (j + 1 >= n) return open((sc + 1) % V.road.length);
+      const m = load(sc)[j + 1]; if (!m.complete) return run();                    // wait for a slow connection
+      j++; draw(); run();
+    }, j + 1 >= n ? 1500 : STEP);
+  }
+  function open(i) {
+    sc = i; j = 0; const s = V.road[i]; if (vis) load(i);
+    im.alt = `${s.title}, ${s.where}. The agent's boxes and plan on the front camera image.`;
+    $(".ttl").replaceChildren(); h("span", "", s.where, $(".ttl")); $(".ttl").append(s.title);
+    im.style.objectPosition = s.side + "% 50%"; bar.max = s.v.length - 1; [...$("#thumbs").children].forEach((b, k) => b.setAttribute("aria-pressed", k === i)); draw(); icon(); run();
+  }
+  btn.onclick = () => { on = !on; if (on && j + 1 >= V.road[sc].v.length) j = 0; draw(); icon(); run(); };
+  bar.oninput = () => { on = false; j = +bar.value; load(sc); draw(); icon(); run(); };
+  open(0);
+  new IntersectionObserver(e => { vis = e[0].isIntersecting; if (vis) load(sc); run(); }, { threshold: .4 }).observe(scr);
+  window.__road = { open, state: () => ({ sc, j, on, vis }), seek: k => { bar.value = k; bar.oninput(); } };
 }
-scene(0, 0);
-new IntersectionObserver(e => { vis = e[0].isIntersecting; clearTimeout(timer); if (vis) scene(sc, mo); }, { threshold: .4 }).observe(scr);
 
 $("#copy").onclick = async e => { try { await navigator.clipboard.writeText($("#bib").textContent); e.target.textContent = "Copied"; } catch { getSelection().selectAllChildren($("#bib")); e.target.textContent = "Selected"; } setTimeout(() => e.target.textContent = "Copy BibTeX", 1600); };
 })();

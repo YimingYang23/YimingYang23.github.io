@@ -337,154 +337,421 @@ window.VUA = {
  "road": [
   {
    "where": "Singapore",
-   "set": "NAVSIM",
-   "title": "A parked truck blocks the lane",
-   "fr": [
-    {
-     "img": "s_a11112.webp",
-     "t": "0 s",
-     "v": "5.2 m/s",
-     "say": "Move smoothly into the clear right lane"
-    },
-    {
-     "img": "s_a11118.webp",
-     "t": "3 s",
-     "v": "6.0 m/s",
-     "say": "Settle into the right lane"
-    },
-    {
-     "img": "s_a11121.webp",
-     "t": "4.5 s",
-     "v": "6.4 m/s",
-     "say": "Our 3.4 m lane is clear for over 40 m"
-    }
-   ]
-  },
-  {
-   "where": "USA",
-   "set": "NAVSIM",
-   "title": "A driver steps out of a stopped car",
-   "fr": [
-    {
-     "img": "s_a2145.webp",
-     "t": "0 s",
-     "v": "2.9 m/s",
-     "say": "easing toward 2.0 m/s"
-    },
-    {
-     "img": "s_a2152.webp",
-     "t": "3.5 s",
-     "v": "1.6 m/s",
-     "say": "brake from 1.6 m/s to rest"
-    },
-    {
-     "img": "s_a2154.webp",
-     "t": "4.5 s",
-     "v": "0.8 m/s",
-     "say": "wait rather than pass the open door"
-    }
-   ]
-  },
-  {
-   "where": "USA",
-   "set": "NAVSIM",
-   "title": "A van unloads in a narrow street",
-   "fr": [
-    {
-     "img": "s_a4457.webp",
-     "t": "0 s",
-     "v": "1.5 m/s",
-     "say": "a roughly 3.0 m gap about 10.5 m ahead"
-    },
-    {
-     "img": "s_a4459.webp",
-     "t": "1 s",
-     "v": "1.7 m/s",
-     "say": "insufficient for a comfortable pass"
-    },
-    {
-     "img": "s_a4462.webp",
-     "t": "2.5 s",
-     "v": "1.0 m/s",
-     "say": "gentle braking from 1.0 m/s to rest"
-    }
-   ]
-  },
-  {
-   "where": "Singapore",
-   "set": "NAVSIM",
-   "title": "Motorcycles pass at a red light",
-   "fr": [
-    {
-     "img": "s_a11460.webp",
-     "t": "0 s",
-     "v": "5.6 m/s",
-     "say": "A motorcycle is passing on the right"
-    },
-    {
-     "img": "s_a11465.webp",
-     "t": "2.5 s",
-     "v": "2.3 m/s",
-     "say": "Motorcycles are filtering on the right"
-    },
-    {
-     "img": "s_a11468.webp",
-     "t": "4 s",
-     "v": "1.0 m/s",
-     "say": "retaining about 2.8 m clearance"
-    }
+   "title": "A parked truck after the turn",
+   "a": 11096,
+   "v": [
+    4.6,
+    4.2,
+    4.0,
+    3.8,
+    3.7,
+    3.6,
+    3.6,
+    3.5,
+    3.6,
+    3.9,
+    4.2,
+    4.4,
+    4.6,
+    4.8,
+    4.9,
+    5.1,
+    5.2,
+    5.3,
+    5.4,
+    5.6,
+    5.7,
+    5.9,
+    6.0,
+    6.1,
+    6.2,
+    6.4,
+    6.5,
+    6.6,
+    6.7,
+    6.8,
+    7.0,
+    7.1,
+    7.1,
+    7.3
+   ],
+   "cover": 22,
+   "side": 15,
+   "say": [
+    [
+     0,
+     "The zebra crossing about 14.0 m ahead is clear"
+    ],
+    [
+     6,
+     "No approaching traffic in the receiving lanes"
+    ],
+    [
+     12,
+     "Continue the arc into the left lane"
+    ],
+    [
+     16,
+     "Move smoothly into the clear right lane before the truck"
+    ],
+    [
+     21,
+     "The right lane is clear, about 3.5 m wide"
+    ],
+    [
+     24,
+     "Settle into the 3.2 m right lane, pass the truck"
+    ],
+    [
+     30,
+     "Clear right lane on a gently left-curving divided road"
+    ]
    ]
   },
   {
    "where": "Las Vegas",
-   "set": "NAVSIM",
-   "title": "Beside a work zone",
-   "fr": [
-    {
-     "img": "s_a1393.webp",
-     "t": "",
-     "v": "8.1 m/s",
-     "say": "Rightmost lane is clear for over 40 m"
-    }
-   ]
-  },
-  {
-   "where": "Boston",
-   "set": "NAVSIM",
-   "title": "A trailer blocks the lane",
-   "fr": [
-    {
-     "img": "s_a9065.webp",
-     "t": "",
-     "v": "4.4 m/s",
-     "say": "Follow bus through obstruction"
-    }
-   ]
-  },
-  {
-   "where": "Pittsburgh",
-   "set": "NAVSIM",
-   "title": "A right turn at a corner",
-   "fr": [
-    {
-     "img": "s_a7870.webp",
-     "t": "",
-     "v": "3.5 m/s",
-     "say": "Ease out of the turn and accelerate"
-    }
+   "title": "A driver steps out of a stopped car",
+   "a": 2135,
+   "v": [
+    4.8,
+    4.6,
+    4.3,
+    4.1,
+    3.9,
+    3.7,
+    3.6,
+    3.4,
+    3.2,
+    3.1,
+    2.9,
+    2.8,
+    2.7,
+    2.5,
+    2.4,
+    2.2,
+    2.0,
+    1.6,
+    1.2,
+    0.8
+   ],
+   "cover": 15,
+   "side": 10,
+   "say": [
+    [
+     0,
+     "Splitting around a landscaped island"
+    ],
+    [
+     4,
+     "A pedestrian is crossing behind the stopped black SUV"
+    ],
+    [
+     8,
+     "Easing toward 2.5 m/s before reaching the pedestrian"
+    ],
+    [
+     12,
+     "Keeping clearance from the pedestrian and the inside curb"
+    ],
+    [
+     16,
+     "The door restricts passing clearance"
+    ],
+    [
+     19,
+     "Wait rather than pass the open door"
+    ]
    ]
   },
   {
    "where": "Singapore",
-   "set": "NAVSIM",
-   "title": "A work truck and cones",
-   "fr": [
-    {
-     "img": "s_a10659.webp",
-     "t": "",
-     "v": "6.9 m/s",
-     "say": "About 4.3 m remains clear beside them"
-    }
+   "title": "Away from a wide junction",
+   "a": 10483,
+   "v": [
+    0.1,
+    0.6,
+    1.2,
+    1.9,
+    2.6,
+    3.1,
+    3.7,
+    4.1,
+    4.6,
+    5.1,
+    5.5,
+    5.9,
+    6.3,
+    6.7,
+    7.1,
+    7.4,
+    7.8,
+    8.2,
+    8.5,
+    8.8,
+    9.1,
+    9.3,
+    9.6,
+    9.8,
+    10.0,
+    10.1,
+    10.2,
+    10.3,
+    10.4,
+    10.4,
+    10.5
+   ],
+   "cover": 7,
+   "side": 0,
+   "say": [
+    [
+     0,
+     "Start smoothly from rest"
+    ],
+    [
+     6,
+     "Motorcycle 6.7 m ahead left accelerating to about 6.5 m/s"
+    ],
+    [
+     12,
+     "Van 10.3 m ahead right and sedan 5.1 m ahead left are pulling away"
+    ],
+    [
+     18,
+     "No limiting lead within 40 m"
+    ],
+    [
+     24,
+     "Follow the gentle right curve"
+    ]
+   ]
+  },
+  {
+   "where": "Singapore",
+   "title": "A speed hump, then roadworks",
+   "a": 10534,
+   "v": [
+    8.0,
+    7.9,
+    7.8,
+    7.7,
+    7.6,
+    7.5,
+    7.4,
+    7.3,
+    7.2,
+    7.1,
+    6.9,
+    6.5,
+    6.0,
+    5.3,
+    4.8,
+    4.5,
+    4.2,
+    4.1,
+    4.2,
+    4.5,
+    4.8,
+    5.1,
+    5.3,
+    5.5,
+    5.6,
+    5.8
+   ],
+   "cover": 24,
+   "side": 20,
+   "say": [
+    [
+     0,
+     "Road bends left past the right-turn pocket"
+    ],
+    [
+     6,
+     "No pedestrian occupies the crossing near 30 m"
+    ],
+    [
+     12,
+     "Ease from 6.0 to 4.8 m/s over the hump"
+    ],
+    [
+     18,
+     "Cones narrow its lane from about 20 m"
+    ],
+    [
+     21,
+     "With braking room before the works"
+    ],
+    [
+     24,
+     "Ease down approaching the construction diversion"
+    ]
+   ]
+  },
+  {
+   "where": "Boston",
+   "title": "People cross at a red light",
+   "a": 9483,
+   "v": [
+    9.6,
+    9.3,
+    8.8,
+    8.2,
+    7.5,
+    6.7,
+    5.9,
+    5.1,
+    4.4,
+    3.6,
+    3.1,
+    2.7,
+    2.3
+   ],
+   "cover": 11,
+   "side": 45,
+   "say": [
+    [
+     0,
+     "Reserving room to stop before crossing"
+    ],
+    [
+     4,
+     "Red signal, stop bar about 25 m ahead"
+    ],
+    [
+     6,
+     "A pedestrian is crossing beyond it"
+    ],
+    [
+     10,
+     "Defer the right turn"
+    ]
+   ]
+  },
+  {
+   "where": "Pittsburgh",
+   "title": "The car ahead stops on green",
+   "a": 6839,
+   "v": [
+    8.9,
+    8.7,
+    8.5,
+    8.3,
+    8.2,
+    8.1,
+    7.7,
+    6.9,
+    6.0,
+    5.0,
+    4.0,
+    3.1,
+    2.3,
+    1.6,
+    1.0
+   ],
+   "cover": 12,
+   "side": 50,
+   "say": [
+    [
+     0,
+     "Ease from 8.9 toward 7.4 m/s behind the Jeep"
+    ],
+    [
+     3,
+     "Easing from 8.3 toward 4.5 m/s to preserve braking room"
+    ],
+    [
+     6,
+     "Reserving room if the Jeep stops"
+    ],
+    [
+     9,
+     "Brake smoothly to rest"
+    ],
+    [
+     12,
+     "It has slowed almost to rest despite the green signal"
+    ]
+   ]
+  },
+  {
+   "where": "Boston",
+   "title": "Roadworks in the rain",
+   "a": 5959,
+   "v": [
+    9.3,
+    9.2,
+    9.0,
+    8.6,
+    8.0,
+    7.2,
+    6.6,
+    5.9,
+    5.1,
+    4.3,
+    3.4,
+    2.8
+   ],
+   "cover": 8,
+   "side": 50,
+   "say": [
+    [
+     0,
+     "Its speed has fallen from 7.0 to 5.5 m/s"
+    ],
+    [
+     2,
+     "Slowing toward 4.1 m/s with brake lights on"
+    ],
+    [
+     4,
+     "Construction along the right"
+    ],
+    [
+     6,
+     "Green signal but slowing traffic"
+    ],
+    [
+     10,
+     "The pickup ahead is braking to a stop"
+    ]
+   ]
+  },
+  {
+   "where": "Singapore",
+   "title": "Motorcycles pass at a red light",
+   "a": 11457,
+   "v": [
+    6.9,
+    6.7,
+    6.2,
+    5.6,
+    4.9,
+    4.3,
+    3.6,
+    2.9,
+    2.3,
+    1.9,
+    1.4,
+    1.0
+   ],
+   "cover": 8,
+   "side": 100,
+   "say": [
+    [
+     0,
+     "With room to stop behind the hatchback"
+    ],
+    [
+     2,
+     "Motorcycle approaching from behind on right"
+    ],
+    [
+     6,
+     "A motorcycle is passing on the right"
+    ],
+    [
+     8,
+     "Motorcycles are filtering on the right"
+    ]
    ]
   }
  ],
@@ -527,7 +794,7 @@ window.VUA = {
   },
   {
    "group": "End-to-end planners",
-   "name": "DrivoR, train-only",
+   "name": "DrivoR",
    "input": "4Cam",
    "nc": "98.9",
    "dac": "98.3",
@@ -535,30 +802,6 @@ window.VUA = {
    "ttc": "96.2",
    "c": "100",
    "pdms": "93.1",
-   "epdms": "--"
-  },
-  {
-   "group": "End-to-end planners",
-   "name": "DrivoR (TOAD base)",
-   "input": "4Cam",
-   "nc": "99.1",
-   "dac": "99.2",
-   "ep": "91.6",
-   "ttc": "96.9",
-   "c": "100",
-   "pdms": "94.6",
-   "epdms": "--"
-  },
-  {
-   "group": "End-to-end planners",
-   "name": "DrivoR + TOAD",
-   "input": "4Cam",
-   "nc": "99.0",
-   "dac": "99.3",
-   "ep": "91.8",
-   "ttc": "96.8",
-   "c": "100",
-   "pdms": "94.7",
    "epdms": "--"
   },
   {
