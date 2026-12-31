@@ -301,14 +301,14 @@ draw();
 window.__toy = { check, GOOD, START, pose };
 
 /* ---------------------------------------------------------------- results: the full agent only */
-const WHO = { "GPT-6.3 Astra": "codex", "Claude Opus 5.6": "claude", "Gemini 4 Neon": "gemini", "Muse-Glimmer-1.5-30B": "v_meta", "Qwen4-35B-A3B": "v_qwen" };
-const logo = n => IMG + (V.bots[WHO[n]] ? "v_" + { codex: "openai", claude: "claude", gemini: "gemini" }[WHO[n]] : WHO[n]) + ".webp";
+const WHO = { "GPT-6.3 Astra": "codex", "Claude Opus 5.6": "claude", "Gemini 4 Neon": "gemini", "Muse-Glimmer-1.5-30B": "meta", "Qwen4-35B-A3B": "qwen" };
+const logo = n => IMG + "v_" + (WHO[n] === "codex" ? "openai" : WHO[n]) + ".webp";
 const num = v => v === "--" || v === "" ? null : parseFloat(v), dash = v => v === "--" ? "–" : v;
 const TOP = 12;
 let metric = "pdms", all = false, gone = false;
 const cards = [...V.race].sort((a, b) => b.pdms[1] - a.pdms[1] || b.epdms[1] - a.epdms[1]).map(r => {
   const l = h("li", "", null, $("#cards")), k = WHO[r.name], a = h("span", "face", null, l);
-  if (V.bots[k]) { const s = h("span", "bot", null, a); s.dataset.bot = k; bot(s); } else { const i = h("img", "disc", null, a); i.src = logo(r.name); i.alt = ""; }
+  const s = h("span", "bot", null, a); s.dataset.bot = k; bot(s);
   h("p", "nm", r.name, l); return { r, big: h("b", "", "", l), up: h("p", "up", null, l) };
 });
 const P = V.board.map(b => { const us = b.name.startsWith("VUA"), hu = b.group === "Reference"; return { ...b, us, hu, label: us ? b.name.replace("VUA + ", "") : hu ? "Human driver" : b.name, kind: us ? "us" : hu ? "hu" : "tr", tag: us ? "vehicle-use agent" : hu ? "" : b.group.includes("VLA") ? "VLA" : b.group.includes("World") ? "world model" : "planner" }; });
