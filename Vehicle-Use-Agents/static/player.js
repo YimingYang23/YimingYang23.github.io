@@ -7,7 +7,7 @@ const SK = { follow: "#7DB2FF", obey: "#FF6B70", yield: "#FFC94A", cross: "#C3A1
 const KD = ["#3FBCE8", "#FF4D9A", "#8E93FF", "#FFD02E"];                    // vehicle, person or animal, rider, obstacle
 const front = $("#cam"), bev = $("#bev"), F = front.getContext("2d"), B = bev.getContext("2d"), range = $("#seek");
 const FW = front.width = 1296, FH = front.height = 729, FL = FW / 2 / Math.tan(35 * Math.PI / 180);
-let D = null, I = -1, pics = {}, t = 0, playing = !still, rate = 2, vis = false, last = 0, ink = true, hold = 0, look = -1, since = 0, touched = false, job = 0;
+let D = null, I = -1, pics = {}, t = 0, playing = !still, rate = 2, vis = false, last = 0, ink = true, hold = 0, look = -1, since = 0, touched = false, job = 0, skip = false;
 
 /* ---- controls */
 const skills = {}; for (const k in SK) { const e = h("li", "", k, $("#skills")); e.style.setProperty("--c", SK[k]); skills[k] = e; }
@@ -103,30 +103,10 @@ function drawBev(n, p, age) {
   B.save(); B.translate(cx, cy); B.strokeStyle = "#151A2E"; B.lineWidth = 2.4 * k; B.fillStyle = "#fff"; rr(-1.05, -2.5, 2.1, 5, .7); B.fill(); B.stroke(); B.fillStyle = "#BFE0FF"; rr(-.8, -1.3, 1.6, .95, .25); B.fill(); rr(-.7, 1.35, 1.4, .5, .2); B.fill(); B.fillStyle = "#2743D2"; B.beginPath(); B.arc(0, .35, .42 * s, 0, 7); B.fill(); B.restore();
 }
 
-/* Between two far-apart looks there is no camera image. The car then drives on its plan, and the page follows it from behind over the recorded LiDAR maps. */
-const off = document.createElement("canvas"), O = off.getContext("2d"), OS = 14; off.width = 50 * OS; off.height = 58 * OS;
-const CB = 10, CH = 6.2, CP = 20 * Math.PI / 180, CF = FW * .82, cp = Math.cos(CP), sp = Math.sin(CP);
-const eye3 = (x, y, z) => { const X = x + CB, Z = z - CH, d = X * cp - Z * sp; return [FW / 2 - CF * y / d, FH * .47 - CF * (X * sp + Z * cp) / d]; };
-function chase(n, p, age, al) {
-  ground(O, off.width, off.height, off.width / 2, 48 * OS, OS, 2, n, p, age);
-  F.save(); F.globalAlpha = al; F.fillStyle = "#10142A"; F.fillRect(0, 0, FW, FH);
-  for (let y = 0; y < FH; y += 2) {
-    const a = CP + Math.atan((y - FH * .47) / CF); if (a < .02) continue;
-    const X = CH / Math.tan(a) - CB; if (X > 47 || X < -9) continue;
-    const w = FW * ((X + CB) * cp + CH * sp) / CF * OS;
-    F.globalAlpha = al * Math.min(1, (47 - X) / 14); F.drawImage(off, off.width / 2 - w / 2, (48 - X) * OS, w, 1.5, 0, y, FW, 2.6);
-  }
-  F.globalAlpha = al; F.lineJoin = "round"; F.strokeStyle = "#151A2E"; F.lineWidth = 4;
-  const face = (P, col) => { F.beginPath(); P.forEach((q, i) => { const v = eye3(...q); i ? F.lineTo(...v) : F.moveTo(...v); }); F.closePath(); F.fillStyle = col; F.fill(); F.stroke(); };
-  const slab = (x0, x1, w, z0, z1, top, back, u = 0) => { face([[x0, w, z0], [x0, -w, z0], [x0 + u, -w + u * .3, z1], [x0 + u, w - u * .3, z1]], back); face([[x0 + u, w - u * .3, z1], [x0 + u, -w + u * .3, z1], [x1 - u, -w + u * .3, z1], [x1 - u, w - u * .3, z1]], top); };
-  slab(-2.4, 2.4, .98, .3, .95, "#FFFFFF", "#D9DEEC"); slab(-1.9, 1.1, .84, .95, 1.5, "#EEF1F8", "#9CCBF5", .45);
-  for (const y of [.72, -.72]) face([[-2.41, y + .17, .72], [-2.41, y - .17, .72], [-2.41, y - .17, .86], [-2.41, y + .17, .86]], "#FF4B4F");
-  F.restore();
-}
-function gap(n) {                                                             // 0 = camera image, 1 = follow the car
-  const L = D.looks[n], N = D.looks[n + 1], T1 = N ? N.t : D.end; if (T1 - L.t < 1.1) return 0;
-  const a = pose(L.t), b = pose(T1); if (Math.hypot(a[1] - b[1], a[2] - b[2]) < 2) return 0;
-  return Math.max(0, Math.min(1, (t - L.t - .55) / .35, N ? (T1 - t) / .12 : 1));
+/* The camera image exists only at the looks. Where two looks are far apart, the image stays and the clock runs faster to the next one; the map keeps moving. */
+function gap(n) {
+  const L = D.looks[n], N = D.looks[n + 1], T1 = N ? N.t : D.end; if (T1 - L.t < 1.1 || t - L.t < .5) return false;
+  const a = pose(L.t), b = pose(T1); return Math.hypot(a[1] - b[1], a[2] - b[2]) >= 2;
 }
 
 /* ---- dashboard */
@@ -141,14 +121,14 @@ function hud(n, p) {
 }
 function paint() {
   if (!D) return; const p = pose(t); let n = 0; while (n < D.looks.length - 1 && D.looks[n + 1].t <= t + 1e-6) n++;
-  hud(n, p); const age = playing || performance.now() - since < 900 ? (performance.now() - since) / 1000 : 9; drawFront(n, age); const w = gap(n); if (w > 0) chase(n, p, age, w); $("#between").style.opacity = w; drawBev(n, p, age);
+  hud(n, p); const age = playing || performance.now() - since < 900 ? (performance.now() - since) / 1000 : 9; drawFront(n, age); skip = gap(n); $("#between").classList.toggle("on", skip && playing); drawBev(n, p, age);
 }
 let on = false; const wake = () => { if (!on && vis && playing) { on = true; last = performance.now(); requestAnimationFrame(frame); } };
 function frame(now) {
   if (!vis || !playing) { on = false; paint(); return; }
   const dt = Math.min(.1, (now - last) / 1000); last = now;
   if (D && !root.classList.contains("loading")) {
-    if (t < D.end) t = Math.min(D.end, t + dt * rate); else if ((hold += dt) > 1.3) { if (touched) { t = 0; hold = 0; } else { open((I + 1) % LIST.length); } }
+    if (t < D.end) t = Math.min(D.end, t + dt * rate * (skip ? 3 : 1)); else if ((hold += dt) > 1.3) { if (touched) { t = 0; hold = 0; } else { open((I + 1) % LIST.length); } }
     paint();
   }
   requestAnimationFrame(frame);

@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass+Mono:wght@500;700&family=Overpass:ital,wght@0,400..900;1,400..700&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="static/style.css?v=29">
+<link rel="stylesheet" href="static/style.css?v=30">
 </head>
 <body>
 <a class="skip" href="#live">Skip to content</a>
@@ -58,7 +58,7 @@
     <h2>Buckle up, it drives</h2>
     <p class="intro">Closed loop in CARLA: GPT-6.3 Astra looks, plans, gets checked, and moves the car.</p>
     <div class="cockpit">
-      <div class="view"><canvas id="cam" role="img" aria-label="Front camera with the agent's boxes, lanes and plan"></canvas><p class="tag"><b id="tl"></b><span id="bench"></span></p><p class="lamp" id="lamp" aria-hidden="true"><i></i><i></i><i></i></p><p class="between" id="between">Between looks: LiDAR view</p><p class="load" id="load"><i></i></p></div>
+      <div class="view"><canvas id="cam" role="img" aria-label="Front camera with the agent's boxes, lanes and plan"></canvas><p class="tag"><b id="tl"></b><span id="bench"></span></p><p class="lamp" id="lamp" aria-hidden="true"><i></i><i></i><i></i></p><p class="between" id="between">To the next look <span aria-hidden="true">▸▸</span></p><p class="load" id="load"><i></i></p></div>
       <div class="map"><canvas id="bev" role="img" aria-label="LiDAR map from above with the moving car"></canvas></div>
       <div class="brain"><span class="bot" data-bot="codex" id="live-bot"></span><div><p id="words"></p><p class="rep"><span id="rep"></span></p></div></div>
       <div class="dial"><svg viewBox="0 0 120 84" aria-hidden="true"><path class="g0" pathLength="100" d="M18 78A48 48 0 1 1 102 78"/><path class="g1" id="needle" pathLength="100" d="M18 78A48 48 0 1 1 102 78"/></svg><p><b id="mph">0.0</b>m/s</p><p class="cnt"><span><b id="looks">0</b> looks</span><span><b id="fixes">0</b> plans sent back</span></p></div>
@@ -190,9 +190,9 @@
   </div>
 </footer>
 <noscript><p style="padding:1rem">The replays and the driving game need JavaScript.</p></noscript>
-<script src="static/data.js?v=29"></script>
-<script src="static/drives.js?v=29"></script>
-<script src="static/app.js?v=29"></script>
-<script src="static/player.js?v=29"></script>
+<script src="static/data.js?v=30"></script>
+<script src="static/drives.js?v=30"></script>
+<script src="static/app.js?v=30"></script>
+<script src="static/player.js?v=30"></script>
 </body>
 </html>
