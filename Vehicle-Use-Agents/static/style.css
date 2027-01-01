@@ -52,6 +52,10 @@ h1 span{display:block}
 .entry[href]:hover{background:var(--ink)}.entry[aria-disabled]{cursor:default}
 .entry small{font-size:.86rem;font-weight:700;color:#FFB27D}
 .paper{margin-top:1.4rem;font-size:1rem;line-height:1.4;max-width:min(27rem,30vw);color:#E3E9FF}
+.who{position:relative;z-index:3;padding-bottom:1.6rem;font-size:1.02rem;line-height:1.5}
+.who .authors span{white-space:nowrap}.who sup{font-size:.68em;line-height:0;margin-left:.08em}
+.who .authors{font-weight:700;max-width:56rem;text-wrap:balance}
+.who .affils{display:flex;flex-wrap:wrap;gap:0 1.3rem;margin-top:.35rem;font-size:.94rem;color:#E3E9FF}.who .affils sup{margin:0 .2em 0 0}
 .hero-car{grid-area:1/1;justify-self:end;width:min(900px,62.5vw);margin-right:calc(var(--g)*-1.02);position:relative}
 #car{overflow:visible}
 #car image{pointer-events:none}
@@ -267,6 +271,7 @@ h1 span{display:block}
 .thumbs [aria-pressed=true] img{outline:5px solid var(--org);outline-offset:-1px}
 
 /* end */
+.onepic .wrap{width:min(1320px,100% - 2*var(--g))}.onepic .fig{display:block;margin-top:1.6rem;background:#fff;border:3px solid var(--ink);border-radius:18px;padding:clamp(.3rem,1vw,.9rem)}.onepic img{display:block;width:100%;height:auto}
 .end{background:var(--cobalt);color:#fff;padding:clamp(76px,9vw,120px) 0 0;overflow:clip}
 .end .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:2rem clamp(28px,5vw,72px)}
 pre{font:500 .98rem/1.5 "Overpass Mono",Consolas,monospace;background:var(--cobalt-d);border-radius:var(--r);padding:1.1rem 1.3rem;overflow:auto;margin:1.2rem 0 1rem}

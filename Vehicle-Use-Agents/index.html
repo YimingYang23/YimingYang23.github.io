@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass+Mono:wght@500;700&family=Overpass:ital,wght@0,400..900;1,400..700&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="static/style.css?v=30">
+<link rel="stylesheet" href="static/style.css?v=31">
 </head>
 <body>
 <a class="skip" href="#live">Skip to content</a>
@@ -31,7 +31,7 @@
       <p class="lead">Frontier models get the car keys. Code test-drives every plan first.</p>
       <p class="cta"><a class="btn main" href="#live">Watch it drive</a><a class="btn" href="#drive">Beat the robot</a></p>
       <div class="entries" aria-label="Paper, code and more"><a class="entry" data-link="paper"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg>Paper</a><a class="entry" data-link="arxiv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4l14 16M19 4L5 20"/></svg>arXiv</a><a class="entry" data-link="code"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg>Code</a><a class="entry" data-link="video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM10 9l5 3-5 3z"/></svg>Video</a><a class="entry" href="#cite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 17V9l3-3M5 11h5v6H5M14 17V9l3-3M14 11h5v6h-5"/></svg>Cite</a></div>
-      <p class="paper">Vehicle-Use Agents Turn Off-the-Shelf Frontier Models into Driving Planners. Anonymous authors.</p>
+      <p class="paper">Vehicle-Use Agents Turn Off-the-Shelf Frontier Models into Driving Planners</p>
     </div>
     <div class="hero-car">
       <svg id="car" viewBox="0 0 1536 1024" role="group" aria-label="Three robots, one per frontier model, sitting in a self-driving car">
@@ -43,6 +43,10 @@
       </svg>
       <p class="say" id="say" role="status">Tap a robot</p>
     </div>
+  </div>
+  <div class="wrap who">
+    <p class="authors"><span>Yiming Yang<sup>1</sup></span>, <span>Hongbin Lin<sup>1</sup></span>, <span>Tianshun Yang<sup>2</sup></span>, <span>Qihang Huang<sup>3</sup></span>, <span>Zhan Chen<sup>3</sup></span>, <span>Yihuan Yao<sup>1</sup></span>, <span>Chao Zhan<sup>1</sup></span>, <span>Yueru Luo<sup>1</sup></span>, <span>Suzhong Fu<sup>1</sup></span>, <span>Chao Zheng<sup>4</sup></span>, <span>Chen Lv<sup>3</sup></span>, <span>Shuguang Cui<sup>1</sup></span>, <span>Zhen Li<sup>1,†</sup></span></p>
+    <p class="affils"><span><sup>1</sup>The Chinese University of Hong Kong, Shenzhen</span> <span><sup>2</sup>Hebei University</span> <span><sup>3</sup>Nanyang Technological University</span> <span><sup>4</sup>Tencent T Lab</span> <span><sup>†</sup>Corresponding author</span></p>
   </div>
 </header>
 
@@ -173,6 +177,13 @@
     <ul class="key"><li class="k-vb">vehicles</li><li class="k-ped">people and animals</li><li class="k-cyc">riders</li><li class="k-obs">obstacles</li><li class="k-lane">lanes</li><li class="k-org">plan</li></ul>
   </div>
 </section>
+<section id="figure" class="sec onepic">
+  <div class="wrap">
+    <h2>All in one picture</h2>
+    <a class="fig" href="static/img/fig1.webp" aria-label="Open the figure at full size"><img src="static/img/fig1.webp" width="2400" height="1134" loading="lazy" alt="Figure 1 of the paper. Camera, LiDAR, speed, past path and route go in; the model marks vehicles, people and lanes and plans a path; code finds a contact in 0.9 seconds, the model revises, all checks pass. Below, hard cases and scores on three benchmarks: NAVSIM, PDMS 94.1, 93.4 and 93.4 for GPT, Claude and Gemini; Bench2Drive, driving score 96.0 and success rate 90.9%; Fail2Drive, driving score 82.4 and success rate 91.0%."></a>
+  </div>
+</section>
+
 </main>
 
 <footer class="end">
@@ -181,7 +192,9 @@
 <pre id="bib">@misc{vehicleuseagents,
   title  = {Vehicle-Use Agents Turn Off-the-Shelf
             Frontier Models into Driving Planners},
-  author = {Anonymous},
+  author = {Yang, Yiming and Lin, Hongbin and Yang, Tianshun and Huang, Qihang and Chen, Zhan and
+            Yao, Yihuan and Zhan, Chao and Luo, Yueru and Fu, Suzhong and Zheng, Chao and
+            Lv, Chen and Cui, Shuguang and Li, Zhen},
   note   = {Under review},
   year   = {2026}
 }</pre><button class="btn small" id="copy" type="button">Copy BibTeX</button></div>
@@ -190,9 +203,9 @@
   </div>
 </footer>
 <noscript><p style="padding:1rem">The replays and the driving game need JavaScript.</p></noscript>
-<script src="static/data.js?v=30"></script>
-<script src="static/drives.js?v=30"></script>
-<script src="static/app.js?v=30"></script>
-<script src="static/player.js?v=30"></script>
+<script src="static/data.js?v=31"></script>
+<script src="static/drives.js?v=31"></script>
+<script src="static/app.js?v=31"></script>
+<script src="static/player.js?v=31"></script>
 </body>
 </html>
