@@ -1,5 +1,6 @@
 /* Closed-loop player: the recorded front image and LiDAR map of every look, the car's recorded motion, and the agent's own boxes, lanes, plan and words. */
 (() => {
+"use strict";
 const LIST = window.VUA_DRIVES, root = document.querySelector("#live"); if (!LIST || !root) return;
 const $ = (s, r = root) => r.querySelector(s), still = matchMedia("(prefers-reduced-motion: reduce)").matches, DIR = "static/drive/";
 const h = (t, c, x, p) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; if (p) p.append(e); return e; };
@@ -7,7 +8,7 @@ const SK = { follow: "#7DB2FF", obey: "#FF6B70", yield: "#FFC94A", cross: "#C3A1
 const KD = ["#3FBCE8", "#FF4D9A", "#8E93FF", "#FFD02E"];                    // vehicle, person or animal, rider, obstacle
 const front = $("#cam"), bev = $("#bev"), F = front.getContext("2d"), B = bev.getContext("2d"), range = $("#seek");
 const FW = front.width = 1296, FH = front.height = 729, FL = FW / 2 / Math.tan(35 * Math.PI / 180);
-let D = null, I = -1, pics = {}, t = 0, playing = !still, rate = 2, vis = false, last = 0, ink = true, hold = 0, look = -1, since = 0, touched = false, job = 0, skip = false;
+let D = null, I = -1, pics = {}, t = 0, playing = !still, rate = 1, vis = false, last = 0, ink = true, hold = 0, look = -1, since = 0, touched = false, job = 0, skip = false;
 
 /* ---- controls */
 const skills = {}; for (const k in SK) { const e = h("li", "", k, $("#skills")); e.style.setProperty("--c", SK[k]); skills[k] = e; }
@@ -17,7 +18,7 @@ LIST.forEach((q, i) => {
 });
 const btn = $("#play"), icon = () => { btn.innerHTML = playing ? '<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>'; btn.setAttribute("aria-label", playing ? "Pause" : "Play"); };
 btn.onclick = () => { playing = !playing; touched = true; if (playing && D && t >= D.end) t = 0; hold = 0; icon(); wake(); };
-$("#spd").onclick = e => { rate = rate === 2 ? 1 : rate === 1 ? 4 : 2; e.target.textContent = rate + "×"; };
+const speeds = [...root.querySelectorAll(".spd button")]; speeds.forEach(b => b.onclick = () => { rate = +b.dataset.r; speeds.forEach(x => x.setAttribute("aria-pressed", x === b)); });
 $("#ink").onclick = e => { ink = !ink; e.target.setAttribute("aria-pressed", ink); paint(); };
 range.oninput = () => { t = +range.value; touched = true; hold = 0; paint(); };
 

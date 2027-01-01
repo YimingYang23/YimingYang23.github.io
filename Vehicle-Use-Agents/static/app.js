@@ -1,4 +1,5 @@
 (() => {
+"use strict"; // also keeps functions declared inside { } blocks from replacing outer ones of the same name
 /* Fill in an address to switch an entry button on; an empty one shows "soon". */
 const LINKS = { paper: "", arxiv: "", code: "", video: "" };
 const V = window.VUA, $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -183,7 +184,7 @@ rate(0);
 /* ---------------------------------------------------------------- toy street: metres, x forward, y to the left */
 const K = 27, X0 = 112, Y0 = 165, sx = x => X0 + x * K, sy = y => Y0 - y * K, toy = $("#toy");
 const V_0 = 6, EGO = -1.8, HALF = 3.9, START = [[8, EGO], [16, EGO], [24, EGO]], GOOD = [[7.6, -.8], [14.4, -.05], [21, .12]];
-let H = START.map(p => [...p]), driving = 0;
+let H = START.map(p => [...p]), driving = 0, gliding = 0;
 const TRUCK = { x0: 14.4, x1: 20.4, y0: -3.85, y1: -1.65 }, WALK = 33.2;
 const left = x => { const a = 24, b = 28.4, m = 1.9; return x < a - 1.2 || x > b + 1.2 ? HALF : x < a ? HALF - (HALF - m) * (x - a + 1.2) / 1.2 : x > b ? HALF - (HALF - m) * (b + 1.2 - x) / 1.2 : m; };
 (function scene() {
@@ -286,7 +287,7 @@ function draw() {
   if (was !== bad) { mood(face, bad ? "" : "happy"); was = bad; }
   if (!driving) put(0);
 }
-function stop() { if (driving) { cancelAnimationFrame(driving); driving = 0; put(0); } }
+function stop() { cancelAnimationFrame(gliding); if (driving) { cancelAnimationFrame(driving); driving = 0; put(0); } }
 $("#go").onclick = () => {
   stop(); const t0 = performance.now(), hits = i => { const p = pose(H, i), B = body(p); return touch(B, rect(TRUCK.x0, TRUCK.x1, TRUCK.y0, TRUCK.y1)) || touch(B, rect(WALK - .5, WALK + .5, walkY(i) - .45, walkY(i) + .45)) || B.some(q => q[1] > left(q[0]) || q[1] < -HALF); };
   driving = requestAnimationFrame(function f(n) {
@@ -295,7 +296,7 @@ $("#go").onclick = () => {
     if (t < 4) driving = requestAnimationFrame(f); else { driving = 0; setTimeout(() => { if (!driving) put(0); }, 1600); }
   });
 };
-function glide(to) { stop(); const from = H.map(p => [...p]), t0 = performance.now(); (function f(n) { const u = still ? 1 : Math.min(1, Math.max(0, (n - t0) / 900)), e = 1 - (1 - u) ** 4; H = from.map((p, i) => p.map((v, k) => v + (to[i][k] - v) * e)); draw(); if (u < 1) requestAnimationFrame(f); })(t0); }
+function glide(to) { stop(); const from = H.map(p => [...p]), t0 = performance.now(); (function f(n) { const u = still ? 1 : Math.min(1, Math.max(0, (n - t0) / 900)), e = 1 - (1 - u) ** 4; H = from.map((p, i) => p.map((v, k) => v + (to[i][k] - v) * e)); draw(); if (u < 1) gliding = requestAnimationFrame(f); })(t0); }
 $("#hint").onclick = () => glide(GOOD); $("#reset").onclick = () => glide(START);
 draw();
 window.__toy = { check, GOOD, START, pose };

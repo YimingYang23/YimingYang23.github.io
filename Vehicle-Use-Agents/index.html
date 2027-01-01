@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass+Mono:wght@500;700&family=Overpass:ital,wght@0,400..900;1,400..700&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="static/style.css?v=31">
+<link rel="stylesheet" href="static/style.css?v=32">
 </head>
 <body>
 <a class="skip" href="#live">Skip to content</a>
@@ -69,7 +69,7 @@
       <div class="deck">
         <button id="play" type="button" aria-label="Play"></button>
         <div class="line"><div class="tape" id="tape"></div><i class="head" id="head"></i><input id="seek" type="range" min="0" max="1" step="0.05" value="0" aria-label="Time in the drive"></div>
-        <button id="spd" type="button" aria-label="Playback speed">2×</button><button id="ink" type="button" aria-pressed="true">Agent view</button>
+        <div class="spd" role="group" aria-label="Playback speed"><button type="button" data-r="0.5" aria-pressed="false">0.5×</button><button type="button" data-r="1" aria-pressed="true">1×</button></div><button id="ink" type="button" aria-pressed="true">Agent view</button>
         <ul class="skills" id="skills" aria-label="Skill in use"></ul><p class="cut">plan sent back</p>
       </div>
     </div>
@@ -203,9 +203,9 @@
   </div>
 </footer>
 <noscript><p style="padding:1rem">The replays and the driving game need JavaScript.</p></noscript>
-<script src="static/data.js?v=31"></script>
-<script src="static/drives.js?v=31"></script>
-<script src="static/app.js?v=31"></script>
-<script src="static/player.js?v=31"></script>
+<script src="static/data.js?v=32"></script>
+<script src="static/drives.js?v=32"></script>
+<script src="static/app.js?v=32"></script>
+<script src="static/player.js?v=32"></script>
 </body>
 </html>
