@@ -26,7 +26,7 @@ translations={
 'Skip to content':'跳转到正文','About':'关于我','Demos':'研究演示','Publications':'研究论文','Experience':'教育经历','Service':'学术服务',
 'Singapore':'新加坡','Ph.D. Candidate at':'博士候选人 ·','CUHK-Shenzhen':'香港中文大学（深圳）',
 'Next: NTU AutoMan Lab':'下一站：南洋理工大学 AutoMan Lab','Incoming visiting Ph.D. student · Oct 2026–Oct 2027 · Host:':'访问博士生（即将开始）· 2026.10–2027.10 · 合作导师：','Prof. Chen Lv (吕辰)':'吕辰教授','CSC Scholar · 2026':'CSC 奖学金 · 2026',
-'Latest updates':'近期动态','RESEARCH & COMMUNITY':'研究进展 · 学术交流','2026 / 2027':'2026 / 2027','AUG 2026':'2026 年 8 月','MAY 2026':'2026 年 5 月',
+'Latest updates':'近期动态','RESEARCH & COMMUNITY':'研究进展 · 学术交流','2026 / 2027':'2026 / 2027','SEP 2026':'2026 年 9 月','AUG 2026':'2026 年 8 月','MAY 2026':'2026 年 5 月',
 'Serving as a reviewer for':'担任以下会议审稿人：','ICLR 2027, NeurIPS 2026, and AAAI 2027.':'ICLR 2027、NeurIPS 2026、AAAI 2027。','Publication':'论文发表','Award':'奖学金',
 'RESEARCH IN ACTION':'动态研究展示','Scene understanding, in motion.':'在连续场景中理解道路。','2 PROJECTS / 8 SCENES':'2 个项目 / 8 组场景','Explore how temporal models and vision-language models represent road geometry and lane relationships.':'从时序建模到视觉语言推理，探索道路几何与车道连接关系的表达方式。',
 'Temporal lane topology':'时序车道拓扑','Vision-language reasoning':'视觉语言推理','Scene 01 · 1 / 6':'场景 01 · 1 / 6','Scene 05 · 1 / 2':'场景 05 · 1 / 2','Choose a scene below':'点击下方缩略图切换场景','Open video':'打开视频',
@@ -77,6 +77,7 @@ paras[1].clear();paras[1].append(BeautifulSoup('我研究自动驾驶系统如�
 paras[2].clear();paras[2].append(BeautifulSoup('我的导师是<a href="https://sse.cuhk.edu.cn/faculty/lizhen">李镇教授</a>和<a href="https://sse.cuhk.edu.cn/en/faculty/cuishuguang">崔曙光教授</a>，同时与腾讯 T Lab 开展自动驾驶相关研究合作。此前，我在中山大学跟随<a href="https://seit.sysu.edu.cn/teacher/HuHaifeng">胡海峰教授</a>和<a href="https://ise.sysu.edu.cn/teacher/1492">胡伟鹏教授</a>研究跨模态人脸识别与行人重识别。','html.parser'))
 news=s.select('.news-row p')
 s.select_one('[data-news="copo"] p').clear();s.select_one('[data-news="copo"] p').append(BeautifulSoup('<a href="files/CoPo-KDD2026.pdf"><strong>CoPo</strong></a> 发表于 <strong>KDD 2026</strong>：以几何引导的表征实现一致的车道与交通拓扑推理。','html.parser'))
+s.select_one('[data-news="miccai2026"] p').clear();s.select_one('[data-news="miccai2026"] p').append(BeautifulSoup('<a href="https://arxiv.org/abs/2609.23553"><strong>SYNTAX 评分</strong></a>工作发表于 <strong>MICCAI 2026</strong>：为冠状动脉造影视频的评分建模临床流程。','html.parser'))
 s.select_one('[data-news="csc"] p').clear();s.select_one('[data-news="csc"] p').append(BeautifulSoup('获得<strong>国家留学基金管理委员会（CSC）奖学金</strong>，支持赴南洋理工大学开展学术访问。','html.parser'))
 for el in s.select('[placeholder]'):el['placeholder']='题目、作者或会议期刊' if el.get('id')=='paper-search' else el['placeholder']
 for el in s.select('[aria-label]'):
