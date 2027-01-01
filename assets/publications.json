@@ -1,9 +1,8 @@
 [
   {
     "title": "TopoDrive-Harness: A Driving VLA Harness with Scene Topology Chain-of-Thought",
-    "authors": "Yiming Yang, Hongbin Lin, Qihang Huang, Zhan Chen, Yihuan Yao, Chao Zhan, Yueru Luo, Suzhong Fu, Chao Zheng, Chen Lv, Shuguang Cui, Zhen Li",
+    "authors": "Yiming Yang, Hongbin Lin, Tianshun Yang, Qihang Huang, Zhan Chen, Yihuan Yao, Chao Zhan, Yueru Luo, Suzhong Fu, Chao Zheng, Chen Lv, Shuguang Cui, Zhen Li",
     "corresponding": [
-      "Chen Lv",
       "Zhen Li"
     ],
     "year": 2026,
@@ -16,6 +15,23 @@
       }
     ],
     "demo": "agentic",
+    "venue": "Under review"
+  },
+  {
+    "title": "Vehicle-Use Agents Turn Off-the-Shelf Frontier Models into Driving Planners",
+    "authors": "Yiming Yang, Hongbin Lin, Tianshun Yang, Qihang Huang, Zhan Chen, Yihuan Yao, Chao Zhan, Yueru Luo, Suzhong Fu, Chao Zheng, Chen Lv, Shuguang Cui, Zhen Li",
+    "corresponding": [
+      "Zhen Li"
+    ],
+    "year": 2026,
+    "image": "assets/vehicle-use-agents-fig1b.webp",
+    "topic": "Autonomous driving",
+    "links": [
+      {
+        "label": "Project page",
+        "url": "https://yimingyang23.github.io/Vehicle-Use-Agents/"
+      }
+    ],
     "venue": "Under review"
   },
   {

@@ -22,7 +22,8 @@ for paper in publications:
     if paper.get('corresponding'):
         for name in paper['corresponding']:
             authors = authors.replace(escape(name), escape(name) + '<sup>†</sup>')
-        author_note += '<p class="authors author-note">† Co-corresponding authors</p>'
+        label = 'Co-corresponding authors' if len(paper['corresponding']) > 1 else 'Corresponding author'
+        author_note += f'<p class="authors author-note">† {label}</p>'
     venue = f'<span class="venue">{escape(paper["venue"])}</span>' if paper.get('venue') else ''
     title = escape(paper['title'])
     illustration = f'<img src="{escape(paper["image"])}" alt="" loading="lazy" width="480" height="280">'
